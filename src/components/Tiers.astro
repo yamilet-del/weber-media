@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="section section--surface tiers" id="packages">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{dict.tiers.eyebrow}</p>
+      <h2>{dict.tiers.title}</h2>
+      <p class="section-head__intro">{dict.tiers.intro}</p>
+    </div>
+
+    <div class="tiers__grid">
+      {dict.tiers.items.map((tier) => (
+        <article class={`tier${tier.featured ? ' tier--featured' : ''}`} data-reveal>
+          {tier.featured && <p class="tier__badge">{dict.tiers.badge}</p>}
+
+          <p class="tier__rank">{tier.rank}</p>
+          <h3 class="tier__name">{tier.name}</h3>
+          <p class="tier__kicker">{tier.kicker}</p>
+
+          <hr class="tier__rule" />
+
+          <ul class="tier__features">
+            {tier.features.map((feature) => (
+              <li class="tier__feature">
+                <Icon name="check" size={18} />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            class={`btn tier__cta btn--block ${tier.featured ? 'btn--primary' : 'btn--secondary'}`}
+            href="#contact"
+            data-cta={`tier-${tier.name.toLowerCase().replace(/\s+/g, '-')}`}
+          >
+            {dict.tiers.cta}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <p class="form__note" style="margin-top: var(--s-5)" data-reveal>{dict.tiers.note}</p>
+  </div>
+</section>

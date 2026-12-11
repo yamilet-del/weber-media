@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import LegalPage from '../../../components/LegalPage.astro';
+import { t } from '../../../i18n';
+
+const locale = 'es' as const;
+const dict = t(locale);
+const slug = 'legal/privacy-policy';
+---
+
+<Base
+  locale={locale}
+  slug={slug}
+  title={`${dict.legalPage.privacyTitle} — ${dict.meta.siteName}`}
+  description={dict.legalPage.body}
+  noindex
+>
+  <LegalPage locale={locale} slug={slug} heading={dict.legalPage.privacyTitle} />
+</Base>

@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import { t, localeHome, localePath, type Locale } from '../i18n';
+import { SITE, whatsappLink } from '../config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+const home = localeHome(locale);
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="footer__logo" href={home} aria-label={dict.nav.logoAlt}>
+          <Logo />
+        </a>
+        <p class="footer__tag">{dict.footer.tagline}</p>
+      </div>
+
+      <div>
+        <p class="footer__head">{dict.footer.navHead}</p>
+        <nav class="footer__list" aria-label={dict.footer.navHead}>
+          <a class="footer__link" href={`${home}#services`}>{dict.nav.services}</a>
+          <a class="footer__link" href={`${home}#methodology`}>{dict.nav.methodology}</a>
+          <a class="footer__link" href={`${home}#packages`}>{dict.nav.packages}</a>
+          <a class="footer__link" href={`${home}#contact`}>{dict.nav.contact}</a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="footer__head">{dict.footer.contactHead}</p>
+        <div class="footer__list">
+          <a class="footer__link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a
+            class="footer__link"
+            href={whatsappLink(dict.whatsapp.message)}
+            target="_blank"
+            rel="noopener"
+            data-whatsapp
+          >
+            {dict.contact.whatsappValue}
+          </a>
+        </div>
+
+        <p class="footer__head" style="margin-top: var(--s-6)">{dict.footer.legalHead}</p>
+        <div class="footer__list">
+          <a class="footer__link" href={localePath(locale, 'legal/privacy-policy')}>
+            {dict.footer.privacy}
+          </a>
+          <a class="footer__link" href={localePath(locale, 'legal/terms-of-service')}>
+            {dict.footer.terms}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__legal">{dict.footer.copyright}</p>
+      <p class="footer__legal">{dict.footer.disclaimer}</p>
+    </div>
+  </div>
+</footer>

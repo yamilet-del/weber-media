@@ -1,0 +1,51 @@
+# --- Dependencias -----------------------------------------------------------
+node_modules/
+.pnp
+.pnp.js
+
+# --- Compilacion ------------------------------------------------------------
+dist/
+.astro/
+.output/
+
+# --- Variables de entorno ---------------------------------------------------
+# Nunca se sube un .env real. La plantilla sin valores si se versiona.
+.env
+.env.*
+!.env.example
+
+# --- Credenciales y claves --------------------------------------------------
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+credentials.json
+service-account*.json
+secrets*.json
+.netrc
+
+# --- Plataformas de despliegue ----------------------------------------------
+.netlify/
+.vercel/
+.wrangler/
+.cloudflare/
+
+# --- Registros y temporales -------------------------------------------------
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+*.tmp
+
+# --- Sistema operativo ------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editores ---------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~

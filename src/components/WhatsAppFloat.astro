@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
+import { whatsappLink } from '../config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<a
+  class="wa"
+  id="wa-float"
+  href={whatsappLink(dict.whatsapp.message)}
+  target="_blank"
+  rel="noopener"
+  aria-label={dict.whatsapp.label}
+  title={dict.whatsapp.label}
+  data-cta="whatsapp-float"
+  data-whatsapp
+  data-shift="false"
+>
+  <Icon name="whatsapp" size={26} />
+</a>

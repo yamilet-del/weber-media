@@ -1,0 +1,20 @@
+---
+import { t, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="scope" aria-label={dict.scope.srTitle}>
+  <div class="container">
+    <div class="scope__grid">
+      {dict.scope.items.map((item) => (
+        <div class="scope__item">
+          <span class="scope__label">{item.label}</span>
+          <span class="scope__value">{item.value}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+---
+import Logo from './Logo.astro';
+import { t, localePath, localeHome, LOCALES, localeLabel, localeName, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  /** Ruta actual sin idioma, para que el selector no pierda la pagina. */
+  slug?: string;
+}
+
+const { locale, slug = '' } = Astro.props;
+const dict = t(locale);
+const home = localeHome(locale);
+
+const links = [
+  { href: `${home}#services`, label: dict.nav.services },
+  { href: `${home}#methodology`, label: dict.nav.methodology },
+  { href: `${home}#packages`, label: dict.nav.packages },
+  { href: `${home}#contact`, label: dict.nav.contact },
+];
+---
+
+<header class="header" id="site-header" data-scrolled="false">
+  <div class="container header__inner">
+    <a class="header__logo" href={home} aria-label={dict.nav.logoAlt}>
+      <Logo />
+    </a>
+
+    <nav class="nav" aria-label={dict.nav.logoAlt}>
+      {links.map((link) => (
+        <a class="nav__link" href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+
+    <div class="header__actions">
+      <div class="lang" role="group" aria-label={dict.nav.langGroupLabel}>
+        {LOCALES.map((l) => (
+          <a
+            class="lang__opt"
+            href={localePath(l, slug)}
+            hreflang={l}
+            lang={l}
+            aria-current={l === locale ? 'true' : undefined}
+            aria-label={localeName[l]}
+            data-lang-switch={l}
+          >
+            {localeLabel[l]}
+          </a>
+        ))}
+      </div>
+
+      <a class="btn btn--primary header__cta" href={`${home}#contact`} data-cta="header">
+        {dict.nav.cta}
+      </a>
+
+      <button
+        class="menu-btn"
+        type="button"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={dict.nav.openMenu}
+        data-label-open={dict.nav.openMenu}
+        data-label-close={dict.nav.closeMenu}
+      >
+        <span class="menu-btn__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-open="false" hidden>
+  <nav class="mobile-menu__list" aria-label={dict.nav.logoAlt}>
+    {links.map((link) => (
+      <a class="mobile-menu__link" href={link.href} data-menu-link>{link.label}</a>
+    ))}
+  </nav>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--primary btn--block" href={`${home}#contact`} data-cta="mobile-menu" data-menu-link>
+      {dict.nav.cta}
+    </a>
+  </div>
+</div>

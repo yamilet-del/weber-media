@@ -1,0 +1,84 @@
+/* ===========================================================================
+   Weber Media — tokens de diseno
+   Paleta obligatoria del cliente. Los neutros son derivaciones por
+   transparencia del blanco: no se introducen colores de marca nuevos.
+   =========================================================================== */
+
+:root {
+  /* --- Color: paleta obligatoria ----------------------------------------- */
+  --bg: #0A0F1C;
+  --surface: #111827;
+  --gold: #D4AF37;
+  --amber: #F59E0B;
+  --white: #FFFFFF;
+
+  /* --- Color: derivados funcionales -------------------------------------- */
+  --text-1: var(--white);
+  --text-2: rgba(255, 255, 255, 0.72);
+  --text-3: rgba(255, 255, 255, 0.56);
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --gold-line: rgba(212, 175, 55, 0.22);
+  --gold-wash: rgba(212, 175, 55, 0.08);
+  --amber-wash: rgba(245, 158, 11, 0.10);
+  --surface-raised: #141D30;
+
+  /* Unico color fuera de paleta: estados de error de validacion.
+     Nunca comunica solo por color (siempre icono + texto). */
+  --danger: #F87171;
+
+  /* --- Color: identidad (solo logo / favicon) ----------------------------- */
+  --brand-navy: #112942;
+  --brand-teal: #007C78;
+
+  /* --- Tipografia --------------------------------------------------------- */
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --fs-display: clamp(2.25rem, 1.30rem + 4.2vw, 3.75rem);  /* 36 -> 60 */
+  --fs-h2:      clamp(1.75rem, 1.25rem + 2.2vw, 2.5rem);   /* 28 -> 40 */
+  --fs-h3:      clamp(1.25rem, 1.10rem + 0.7vw, 1.5rem);   /* 20 -> 24 */
+  --fs-lead:    clamp(1.0625rem, 1rem + 0.3vw, 1.125rem);  /* 17 -> 18 */
+  --fs-body:    1rem;
+  --fs-small:   0.8125rem;
+
+  --lh-display: 1.05;
+  --lh-h2: 1.15;
+  --lh-h3: 1.3;
+  --lh-body: 1.65;
+
+  --tr-display: -0.02em;
+  --tr-h2: -0.015em;
+  --tr-eyebrow: 0.12em;
+
+  /* --- Espaciado (escala base 4px) ---------------------------------------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  --section-y: clamp(64px, 8vw, 128px);
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --header-h: 64px;
+
+  /* --- Forma y movimiento -------------------------------------------------- */
+  --radius-ctl: 8px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 240ms;
+  --dur-reveal: 400ms;
+
+  color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+  :root { --header-h: 80px; }
+}

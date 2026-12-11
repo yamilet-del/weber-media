@@ -1,0 +1,8 @@
+# Normaliza finales de linea: LF en el repositorio, nativo en el disco.
+* text=auto eol=lf
+
+# Binarios: nunca se normalizan ni se muestran como diff de texto.
+*.png   binary
+*.jpg   binary
+*.woff2 binary
+*.pdf   binary

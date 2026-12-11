@@ -1,0 +1,41 @@
+---
+import ServiceGlyph from './ServiceGlyph.astro';
+import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{dict.services.eyebrow}</p>
+      <h2>{dict.services.title}</h2>
+      <p class="section-head__intro">{dict.services.intro}</p>
+    </div>
+
+    <div class="services__list">
+      {dict.services.items.map((item, i) => (
+        <article class={`service${i % 2 === 1 ? ' service--flip' : ''}`} data-reveal>
+          <p class="service__num">{item.num}</p>
+          <div class="service__body">
+            <h3 class="service__title">{item.title}</h3>
+            <p class="service__text">{item.text}</p>
+          </div>
+          <div class="service__glyph" aria-hidden="true">
+            <ServiceGlyph name={item.glyph} />
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p style="margin-top: var(--s-7)" data-reveal>
+      <a class="btn btn--ghost" href="#packages" data-cta="services-link">
+        {dict.services.link}
+        <Icon name="arrow" size={18} />
+      </a>
+    </p>
+  </div>
+</section>

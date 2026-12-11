@@ -1,0 +1,28 @@
+---
+import { t, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="section method" id="methodology">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{dict.methodology.eyebrow}</p>
+      <h2>{dict.methodology.title}</h2>
+      <p class="section-head__intro">{dict.methodology.intro}</p>
+    </div>
+
+    <ol class="method__steps">
+      {dict.methodology.steps.map((step, i) => (
+        <li class="step" data-reveal>
+          <span class="step__dot" aria-hidden="true"></span>
+          <p class="step__num">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="step__title">{step.title}</h3>
+          <p class="step__text">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+---
+import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
+import { SITE, whatsappLink, LEAD_ENDPOINT } from '../config';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+const f = dict.contact.form;
+
+const fields = [
+  { id: 'name', name: 'fullName', type: 'text', autocomplete: 'name', copy: f.name },
+  { id: 'company', name: 'company', type: 'text', autocomplete: 'organization', copy: f.company },
+  { id: 'email', name: 'email', type: 'email', autocomplete: 'email', copy: f.email },
+  { id: 'phone', name: 'phone', type: 'tel', autocomplete: 'tel', copy: f.phone },
+];
+---
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact__grid">
+      <div data-reveal>
+        <div class="section-head">
+          <p class="eyebrow">{dict.contact.eyebrow}</p>
+          <h2>{dict.contact.title}</h2>
+          <p class="section-head__intro">{dict.contact.intro}</p>
+        </div>
+
+        <div class="contact__direct">
+          <div class="contact__direct-item">
+            <span class="contact__direct-label">{dict.contact.emailLabel}</span>
+            <a class="contact__direct-value" href={`mailto:${SITE.email}`} data-cta="contact-email">
+              {SITE.email}
+            </a>
+          </div>
+          <div class="contact__direct-item">
+            <span class="contact__direct-label">{dict.contact.whatsappLabel}</span>
+            <a
+              class="contact__direct-value"
+              href={whatsappLink(dict.whatsapp.message)}
+              target="_blank"
+              rel="noopener"
+              data-cta="contact-whatsapp"
+              data-whatsapp
+            >
+              {dict.contact.whatsappValue}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <form
+        class="form"
+        id="lead-form"
+        novalidate
+        data-endpoint={LEAD_ENDPOINT}
+        data-locale={locale}
+        data-reveal
+      >
+        <h3 class="visually-hidden">{f.legend}</h3>
+
+        {fields.map((field) => (
+          <div class="field" data-field={field.id} data-invalid="false">
+            <label class="field__label" for={`field-${field.id}`}>
+              {field.copy.label} <span class="field__req" aria-hidden="true">*</span>
+              <span class="visually-hidden">({f.required})</span>
+            </label>
+            <input
+              class="field__control"
+              id={`field-${field.id}`}
+              name={field.name}
+              type={field.type}
+              autocomplete={field.autocomplete}
+              placeholder={field.copy.placeholder}
+              required
+              aria-describedby={`error-${field.id}`}
+            />
+            <p class="field__error" id={`error-${field.id}`}>
+              <Icon name="alert" size={14} />
+              <span>{field.copy.error}</span>
+            </p>
+          </div>
+        ))}
+
+        <div class="field" data-field="goal" data-invalid="false">
+          <label class="field__label" for="field-goal">
+            {f.goal.label} <span class="field__req" aria-hidden="true">*</span>
+            <span class="visually-hidden">({f.required})</span>
+          </label>
+          <select
+            class="field__control"
+            id="field-goal"
+            name="ftdGoal"
+            required
+            aria-describedby="error-goal"
+          >
+            {f.goal.options.map((opt) => (
+              <option value={opt.value} disabled={opt.value === ''} selected={opt.value === ''}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          <p class="field__error" id="error-goal">
+            <Icon name="alert" size={14} />
+            <span>{f.goal.error}</span>
+          </p>
+        </div>
+
+        {/* Trampa anti-spam: invisible para personas, visible para bots. */}
+        <div class="field field--trap" aria-hidden="true">
+          <label for="field-website">{f.trapLabel}</label>
+          <input id="field-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <input type="hidden" name="locale" value={locale} />
+
+        <button class="btn btn--primary btn--block" type="submit" id="lead-submit"
+                data-label={f.submit} data-label-busy={f.submitting} data-cta="form-submit">
+          {f.submit}
+        </button>
+
+        <p class="form__note">{f.note}</p>
+
+        <div
+          class="form__status"
+          id="lead-status"
+          role="status"
+          aria-live="polite"
+          data-state="idle"
+          data-msg-success={f.status.success}
+          data-msg-error={f.status.error}
+          data-msg-unconfigured={f.status.unconfigured}
+        >
+          <span class="form__status-icon" aria-hidden="true"></span>
+          <span class="form__status-text"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import { t, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="section section--surface why" id="why">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{dict.why.eyebrow}</p>
+      <h2>{dict.why.title}</h2>
+      <p class="section-head__intro">{dict.why.intro}</p>
+    </div>
+
+    <div class="why__grid">
+      {dict.why.items.map((item, i) => (
+        <div class="why__item" data-reveal>
+          <p class="why__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="why__title">{item.title}</h3>
+          <p class="why__text">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
