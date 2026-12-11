@@ -211,25 +211,34 @@ sin usarse.
 
 ## Entorno de revisión (Vercel)
 
-Mientras el sitio no esté en su dominio definitivo, el despliegue es **solo para
-revisión interna** y no debe aparecer en buscadores. Eso lo controla una única
-variable de entorno:
+Mientras el sitio no esté en su dominio definitivo, el despliegue es **solo
+para revisión interna** y no debe aparecer en buscadores. **No hay que
+configurar nada para eso.**
 
-```
-PUBLIC_NOINDEX=true
-PUBLIC_SITE_URL=https://<proyecto>.vercel.app
-```
-
-Con `PUBLIC_NOINDEX=true` el sitio emite:
+La regla es: **solo `https://webermedia.io` es indexable.** Cualquier otro
+dominio —un `.vercel.app`, un staging, una prueba— se sirve automáticamente
+con el rastreo bloqueado:
 
 - `<meta name="robots" content="noindex, nofollow">` en todas las páginas, en
   los dos idiomas.
 - Un `robots.txt` con `Disallow: /` para todos los rastreadores.
 - Un `sitemap.xml` vacío.
 
-**Antes de publicar en `webermedia.io` hay que quitar `PUBLIC_NOINDEX` y poner
-`PUBLIC_SITE_URL=https://webermedia.io`.** Si no, el sitio definitivo saldría
-bloqueado para Google.
+El dominio se deduce solo: en Vercel se toma de la variable que la propia
+plataforma inyecta en el build, así que canonical, hreflang y la imagen de
+Open Graph apuntan al entorno correcto sin intervención.
+
+**Para publicar en el dominio definitivo** basta con configurar en Vercel:
+
+```
+PUBLIC_SITE_URL=https://webermedia.io
+```
+
+y conectar el dominio. La indexación se activa sola al reconocerlo.
+
+`PUBLIC_NOINDEX` existe para forzar el comportamiento en cualquier sentido
+(`true` bloquea siempre, `false` permite siempre), pero en el flujo normal no
+hace falta tocarla.
 
 El `robots.txt` y el `sitemap.xml` se generan en el build desde
 `src/pages/`, no son archivos estáticos: cambian solos según el entorno.

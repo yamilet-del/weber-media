@@ -4,12 +4,37 @@
  * Cualquier otra direccion queda explicitamente fuera del proyecto.
  */
 
+/** Dominio definitivo del cliente. Solo aqui se permite la indexacion. */
+const PRODUCTION_DOMAIN = 'https://webermedia.io';
+
+/**
+ * Lee una variable del entorno de build. Este modulo solo se usa en el
+ * servidor (frontmatter de .astro y endpoints), nunca en el bundle del
+ * navegador, asi que process.env esta disponible.
+ */
+function fromEnv(name: string): string {
+  if (typeof process === 'undefined' || !process.env) return '';
+  return (process.env[name] ?? '').trim();
+}
+
 /**
  * Dominio con el que se construyen canonical, hreflang, Open Graph y sitemap.
- * En produccion es webermedia.io; en el despliegue de revision se sobrescribe
- * con PUBLIC_SITE_URL para que las URLs absolutas apunten a ese entorno.
+ * Orden de resolucion:
+ *   1. PUBLIC_SITE_URL, si se define a mano.
+ *   2. El dominio que Vercel asigna al proyecto, en los despliegues de revision.
+ *   3. El dominio definitivo del cliente.
  */
-const RAW_SITE = (import.meta.env.PUBLIC_SITE_URL ?? 'https://webermedia.io').trim();
+function resolveSite(): string {
+  const explicit = (import.meta.env.PUBLIC_SITE_URL ?? '').trim();
+  if (explicit) return explicit;
+
+  const vercel = fromEnv('VERCEL_PROJECT_PRODUCTION_URL') || fromEnv('VERCEL_URL');
+  if (vercel) return `https://${vercel}`;
+
+  return PRODUCTION_DOMAIN;
+}
+
+const RAW_SITE = resolveSite();
 
 export const SITE = {
   domain: RAW_SITE.replace(/\/+$/, ''),
@@ -38,9 +63,21 @@ export const GTM_ID = (import.meta.env.PUBLIC_GTM_ID ?? '').trim();
 export const LEAD_ENDPOINT = (import.meta.env.PUBLIC_LEAD_ENDPOINT ?? '').trim();
 
 /**
- * Bloqueo de indexacion para entornos que no son el sitio definitivo.
- * Con PUBLIC_NOINDEX=true el sitio emite meta robots noindex en todas las
- * paginas y un robots.txt que prohibe el rastreo completo.
+ * Bloqueo de indexacion.
+ *
+ * Por defecto SOLO el dominio definitivo del cliente es indexable: cualquier
+ * otro entorno (vercel.app, staging, pruebas) se sirve con noindex sin que
+ * nadie tenga que acordarse de configurarlo. Asi es imposible publicar por
+ * error un enlace de revision rastreable por Google.
+ *
+ * PUBLIC_NOINDEX fuerza el valor en cualquier sentido: true bloquea,
+ * false permite.
  */
-export const NOINDEX =
-  String(import.meta.env.PUBLIC_NOINDEX ?? '').trim().toLowerCase() === 'true';
+function resolveNoindex(): boolean {
+  const forced = String(import.meta.env.PUBLIC_NOINDEX ?? '').trim().toLowerCase();
+  if (forced === 'true') return true;
+  if (forced === 'false') return false;
+  return SITE.domain !== PRODUCTION_DOMAIN;
+}
+
+export const NOINDEX = resolveNoindex();
