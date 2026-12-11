@@ -4,7 +4,7 @@
  * Cualquier otra direccion queda explicitamente fuera del proyecto.
  */
 
-/** Dominio definitivo del cliente. Solo aqui se permite la indexacion. */
+/** Dominio definitivo del cliente. Es el unico que puede llegar a indexarse. */
 const PRODUCTION_DOMAIN = 'https://webermedia.io';
 
 /**
@@ -63,21 +63,21 @@ export const GTM_ID = (import.meta.env.PUBLIC_GTM_ID ?? '').trim();
 export const LEAD_ENDPOINT = (import.meta.env.PUBLIC_LEAD_ENDPOINT ?? '').trim();
 
 /**
- * Bloqueo de indexacion.
+ * Indexacion: cerrada por defecto, con doble cerrojo.
  *
- * Por defecto SOLO el dominio definitivo del cliente es indexable: cualquier
- * otro entorno (vercel.app, staging, pruebas) se sirve con noindex sin que
- * nadie tenga que acordarse de configurarlo. Asi es imposible publicar por
- * error un enlace de revision rastreable por Google.
+ * Para que el sitio sea indexable deben cumplirse LAS DOS condiciones:
+ *   1. PUBLIC_ALLOW_INDEXING = "true"  (decision explicita de una persona)
+ *   2. el dominio servido es exactamente PRODUCTION_DOMAIN
  *
- * PUBLIC_NOINDEX fuerza el valor en cualquier sentido: true bloquea,
- * false permite.
+ * Asi, un entorno de revision nunca se indexa aunque alguien active la
+ * variable por error, y el dominio definitivo tampoco se indexa solo al
+ * conectarse: hace falta que el cliente y Gerardo lo aprueben y alguien
+ * active la variable a proposito.
  */
-function resolveNoindex(): boolean {
-  const forced = String(import.meta.env.PUBLIC_NOINDEX ?? '').trim().toLowerCase();
-  if (forced === 'true') return true;
-  if (forced === 'false') return false;
-  return SITE.domain !== PRODUCTION_DOMAIN;
-}
+const INDEXING_APPROVED =
+  String(import.meta.env.PUBLIC_ALLOW_INDEXING ?? '').trim().toLowerCase() === 'true';
 
-export const NOINDEX = resolveNoindex();
+export const INDEXABLE = INDEXING_APPROVED && SITE.domain === PRODUCTION_DOMAIN;
+
+/** Conveniencia para las plantillas: lo contrario de INDEXABLE. */
+export const NOINDEX = !INDEXABLE;

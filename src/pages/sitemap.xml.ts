@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro';
-import { SITE, NOINDEX } from '../config';
+import { SITE, INDEXABLE } from '../config';
 
 /**
  * Sitemap con los pares de idioma. Solo las dos paginas indexables:
  * las legales llevan noindex mientras no haya textos definitivos.
- * En el entorno de revision se entrega vacio.
+ * Fuera del dominio definitivo aprobado se entrega vacio.
  */
 const PAGES = [
   { path: '/', priority: '1.0' },
@@ -18,7 +18,7 @@ export const GET: APIRoute = () => {
     `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE.domain}/"/>`,
   ].join('\n    ');
 
-  const urls = NOINDEX
+  const urls = !INDEXABLE
     ? ''
     : PAGES.map(
         (page) => `  <url>

@@ -66,7 +66,7 @@ funciona pero sin medición y sin entrega de leads.
 | Variable | Qué es | Dónde se usa |
 |---|---|---|
 | `PUBLIC_SITE_URL` | Dominio con el que se construyen canonical, hreflang, Open Graph y sitemap | Vacía = `https://webermedia.io`. En revisión, la URL de Vercel |
-| `PUBLIC_NOINDEX` | `true` bloquea la indexación de todo el entorno | Emite `noindex` en todas las páginas y un `robots.txt` que prohíbe el rastreo |
+| `PUBLIC_ALLOW_INDEXING` | Autoriza la indexación. **Cerrada por defecto** | Solo surte efecto si además se sirve `https://webermedia.io` |
 | `PUBLIC_GTM_ID` | Contenedor de GTM (`GTM-XXXXXXX`) | Si está vacía, no se inyecta ningún script de terceros |
 | `PUBLIC_LEAD_ENDPOINT` | URL de la función que recibe el formulario | Si está vacía, el formulario valida y avisa que la entrega no está configurada |
 | `RESEND_API_KEY` | Clave del proveedor de correo | Solo en el servidor, nunca en el frontend |
@@ -209,41 +209,69 @@ sin usarse.
 
 ---
 
-## Entorno de revisión (Vercel)
+## Indexación
 
-Mientras el sitio no esté en su dominio definitivo, el despliegue es **solo
-para revisión interna** y no debe aparecer en buscadores. **No hay que
-configurar nada para eso.**
+La indexación está **cerrada por defecto** y tiene **dos cerrojos**. Para que
+el sitio aparezca en buscadores deben cumplirse las dos condiciones a la vez:
 
-La regla es: **solo `https://webermedia.io` es indexable.** Cualquier otro
-dominio —un `.vercel.app`, un staging, una prueba— se sirve automáticamente
-con el rastreo bloqueado:
+1. `PUBLIC_ALLOW_INDEXING=true` — una decisión explícita de una persona.
+2. El dominio servido es exactamente `https://webermedia.io`.
 
-- `<meta name="robots" content="noindex, nofollow">` en todas las páginas, en
-  los dos idiomas.
-- Un `robots.txt` con `Disallow: /` para todos los rastreadores.
-- Un `sitemap.xml` vacío.
+Esto significa que:
 
-El dominio se deduce solo: en Vercel se toma de la variable que la propia
-plataforma inyecta en el build, así que canonical, hreflang y la imagen de
-Open Graph apuntan al entorno correcto sin intervención.
+- Un entorno de revisión (`.vercel.app`, staging, pruebas) **nunca** se indexa,
+  ni siquiera si alguien activa la variable por error.
+- Conectar el dominio definitivo **no** activa la indexación por sí solo. Hace
+  falta que el cliente y Gerardo lo aprueben y que alguien active la variable
+  a propósito.
 
-**Para publicar en el dominio definitivo** basta con configurar en Vercel:
+| Entorno | `PUBLIC_ALLOW_INDEXING` | Resultado |
+|---|---|---|
+| `*.vercel.app` | sin definir o `true` | No indexable |
+| `webermedia.io` | sin definir | No indexable |
+| `webermedia.io` | `true` | **Indexable** |
+
+### Por qué el `robots.txt` permite el rastreo cuando no queremos indexar
+
+Parece contradictorio, pero es la forma correcta y está documentada por Google.
+
+Un `Disallow: /` **impide que el buscador descargue la página**. Si no la
+descarga, nunca lee la etiqueta `noindex` que lleva dentro. El resultado es el
+contrario del buscado: si alguien enlaza la URL desde fuera, Google puede
+listarla igualmente —sin descripción, pero listada— y además no tiene forma de
+enterarse de que no debía hacerlo.
+
+Por eso, en los entornos que no deben indexarse el sitio:
+
+- **Permite el rastreo** en `robots.txt`, con un comentario que explica por qué.
+- Sirve `<meta name="robots" content="noindex, follow">` en todas las páginas,
+  en los dos idiomas.
+- Entrega un `sitemap.xml` vacío y sin referencia en `robots.txt`.
+
+Se usa `follow` y no `nofollow` a propósito: así el rastreador sigue los enlaces
+internos y llega también a `/es/` y a las páginas legales para leer el
+`noindex` de cada una. Con `nofollow` podría quedarse solo con la primera
+página que visitara.
+
+Cuando llegue el momento de publicar de verdad, el `robots.txt` pasa solo a
+permitir la indexación, ocultar las rutas legales y anunciar el sitemap.
+
+El `robots.txt` y el `sitemap.xml` se generan en el build desde `src/pages/`,
+no son archivos estáticos: cambian solos según el entorno.
+
+### Para publicar en el dominio definitivo
+
+Una vez aprobado por el cliente y por Gerardo, en Vercel:
 
 ```
 PUBLIC_SITE_URL=https://webermedia.io
+PUBLIC_ALLOW_INDEXING=true
 ```
 
-y conectar el dominio. La indexación se activa sola al reconocerlo.
+y conectar el dominio. Las páginas legales seguirán con `noindex` mientras no
+haya textos definitivos.
 
-`PUBLIC_NOINDEX` existe para forzar el comportamiento en cualquier sentido
-(`true` bloquea siempre, `false` permite siempre), pero en el flujo normal no
-hace falta tocarla.
-
-El `robots.txt` y el `sitemap.xml` se generan en el build desde
-`src/pages/`, no son archivos estáticos: cambian solos según el entorno.
-
-### Qué sigue sin estar activo en revisión
+### Qué sigue sin estar activo
 
 - **El formulario no entrega leads.** Sin `PUBLIC_LEAD_ENDPOINT` valida los
   campos y avisa de que la entrega no está conectada. No simula envíos.

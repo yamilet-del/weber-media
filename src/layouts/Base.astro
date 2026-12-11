@@ -30,11 +30,17 @@ const xDefault = new URL(localePath(DEFAULT_LOCALE, slug), SITE.domain).href;
 const ogImage = new URL('/og-image.png', SITE.domain).href;
 
 /**
- * Se bloquea la indexacion si la pagina lo pide (paginas legales) o si todo
- * el entorno es de revision (PUBLIC_NOINDEX=true en Vercel).
+ * Se bloquea la indexacion si la pagina lo pide (paginas legales) o si el
+ * entorno no es el dominio definitivo con la indexacion ya aprobada.
  */
 const blockIndex = noindex || NOINDEX;
-const robotsValue = NOINDEX ? 'noindex, nofollow' : 'noindex, follow';
+/*
+ * Siempre 'follow': en un entorno de revision interesa que el rastreador
+ * siga los enlaces internos y llegue tambien a /es/ y a las paginas legales
+ * para leer su propio noindex. Con 'nofollow' podria quedarse solo con la
+ * primera pagina que visite.
+ */
+const robotsValue = 'noindex, follow';
 
 const organizationLd = {
   '@context': 'https://schema.org',
