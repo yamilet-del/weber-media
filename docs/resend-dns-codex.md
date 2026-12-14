@@ -79,7 +79,8 @@ Outlook y los dos TXT de la raiz intactos.
   Asia-Pacifico (Tokio). Funciona igual; para un formulario de contacto el
   retraso extra es irrelevante. Si algun dia se usa para envios masivos a LatAm
   conviene mover la cuenta a US East, pero eso implica regenerar estos registros.
-- **Falta la API key.** El correo de Yohai trae el campo de la API key sin
-  rellenar (quedo el texto de ejemplo "pega aqui tu clave que empieza con re_").
-  Sin esa clave el formulario sigue devolviendo `mailer_not_configured` aunque el
-  DNS quede perfecto. Hay que pedirsela.
+- **La API key ya esta puesta.** Yohai la envio el 14/12/2026 y quedo cargada en
+  Vercel como `RESEND_API_KEY` de produccion. Comprobado contra el endpoint real:
+  Resend responde `403 "The webermedia.io domain is not verified"`, es decir que
+  autentica la clave y solo le falta el dominio. En cuanto estos tres registros
+  esten arriba y Yohai pulse "Verify DNS Records", el formulario entrega.
