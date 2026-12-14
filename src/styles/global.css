@@ -261,6 +261,8 @@
     }
     .nav__link {
       font-size: 0.9375rem;
+      /* Ninguna etiqueta se parte en dos lineas dentro de la barra. */
+      white-space: nowrap;
       color: var(--text-2);
       padding-block: var(--s-2);
       border-bottom: 1px solid transparent;
@@ -276,7 +278,7 @@
     gap: var(--s-3);
   }
 
-  .header__cta { display: none; }
+  .header__cta { display: none; white-space: nowrap; }
   @media (min-width: 1024px) { .header__cta { display: inline-flex; } }
 
   /* ---- Selector de idioma ------------------------------------------------ */
@@ -408,6 +410,20 @@
     }
   }
 
+  /* El mapa sostiene el panel; en movil el panel baja y no lo tapa. */
+  .hero__visual { position: relative; }
+  .hero__panel { margin-top: calc(var(--s-6) * -1); }
+
+  @media (min-width: 1024px) {
+    .hero__panel {
+      position: absolute;
+      left: 0;
+      right: 18%;
+      bottom: -6%;
+      margin-top: 0;
+    }
+  }
+
   .hero__title { margin-top: var(--s-5); }
   .hero__title em {
     font-style: normal;
@@ -481,33 +497,43 @@
   }
 
   .service {
-    display: grid;
-    gap: var(--s-5);
-    padding-top: var(--s-6);
-    border-top: 1px solid var(--line);
     position: relative;
+    display: grid;
+    gap: var(--s-6);
+    padding: clamp(24px, 3.4vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(212, 175, 55, 0.07), transparent 58%),
+      var(--surface);
+    overflow: hidden;
+    transition: border-color var(--dur-2, 240ms) var(--ease),
+                transform var(--dur-2, 240ms) var(--ease);
   }
+  /* Filo dorado superior: marca el inicio de cada pilar. */
   .service::before {
     content: '';
     position: absolute;
-    top: -1px;
-    left: 0;
-    width: 72px;
-    height: 1px;
-    background: var(--gold);
+    inset: 0 auto auto 0;
+    width: 96px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  @media (hover: hover) {
+    .service:hover {
+      border-color: var(--gold-line);
+      transform: translateY(-3px);
+    }
   }
 
   @media (min-width: 880px) {
     .service {
-      grid-template-columns: 88px minmax(0, 1fr) 200px;
-      gap: clamp(24px, 4vw, 56px);
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 42%);
+      gap: clamp(32px, 4vw, 64px);
+      align-items: center;
     }
-    /* Alterna el lado del glifo sin mover el numero ni cambiar el ancho
-       de la columna de texto. */
-    .service--flip { grid-template-columns: 88px 200px minmax(0, 1fr); }
-    .service--flip .service__glyph { order: 2; }
-    .service--flip .service__body { order: 3; }
+    /* Alterna el lado del visual sin tocar el orden de lectura. */
+    .service--flip .service__visual { order: -1; }
   }
 
   .service__num {
@@ -518,21 +544,17 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .service__body { display: grid; gap: var(--s-3); }
+  .service__body { display: grid; gap: var(--s-3); align-content: center; }
   .service__title { letter-spacing: -0.01em; }
-  .service__text { color: var(--text-2); max-width: 54ch; }
+  .service__text { color: var(--text-2); max-width: 46ch; }
 
-  .service__glyph {
+  .service__visual {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    color: var(--gold);
+    justify-content: center;
+    min-width: 0;
   }
-  .service__glyph svg { width: 88px; height: 88px; }
-  @media (min-width: 880px) {
-    .service__glyph { justify-content: center; }
-    .service__glyph svg { width: 128px; height: 128px; }
-  }
+  .service__visual svg { width: 100%; max-width: 380px; height: auto; }
 
   /* ---- Why Weber Media --------------------------------------------------- */
   .why__grid {
@@ -951,13 +973,16 @@
   /* Aparicion al entrar en pantalla: una sola vez, 400ms */
   [data-reveal] {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px);
   }
   [data-reveal][data-revealed='true'] {
     opacity: 1;
     transform: none;
     transition: opacity var(--dur-reveal) var(--ease),
                 transform var(--dur-reveal) var(--ease);
+    /* Los hermanos de una misma lista entran escalonados: el indice lo
+       pone la plantilla en --reveal-i. Sin el, todo entra a la vez. */
+    transition-delay: calc(var(--reveal-i, 0) * 90ms);
   }
 }
 

@@ -1,0 +1,132 @@
+---
+/**
+ * Panel del hero: el recorrido de un trader hasta su primer deposito.
+ * Ilustra las etapas y su orden, sin cifras: los resultados de cada broker
+ * se acuerdan en la llamada, no se insinuan aqui.
+ */
+import { t, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const panel = t(locale).hero.panel;
+---
+
+<figure class="gp" aria-hidden="true">
+  <figcaption class="gp__head">
+    <span class="gp__label">{panel.label}</span>
+  </figcaption>
+
+  <svg class="gp__chart" viewBox="0 0 260 104" fill="none" focusable="false">
+    <defs>
+      <linearGradient id="gp-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(212,175,55,.26)" />
+        <stop offset="1" stop-color="rgba(212,175,55,0)" />
+      </linearGradient>
+      <linearGradient id="gp-line" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#D4AF37" />
+        <stop offset="1" stop-color="#F59E0B" />
+      </linearGradient>
+    </defs>
+
+    <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+      <path d="M0 26h260M0 52h260M0 78h260" />
+    </g>
+
+    <path class="gp__area"
+          d="M6 88C44 84 62 72 92 62s48-6 74-22 54-24 82-28v92H6z"
+          fill="url(#gp-fill)" />
+    <path class="gp__line"
+          d="M6 88C44 84 62 72 92 62s48-6 74-22 54-24 82-28"
+          stroke="url(#gp-line)" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" />
+
+    <g class="gp__dots">
+      <circle cx="6" cy="88" r="4" fill="#0A0F1C" stroke="#D4AF37" stroke-width="2" />
+      <circle cx="131" cy="48" r="4" fill="#0A0F1C" stroke="#D4AF37" stroke-width="2" />
+      <circle cx="248" cy="12" r="5" fill="#F59E0B" />
+    </g>
+  </svg>
+
+  <ol class="gp__stages">
+    {panel.stages.map((stage) => <li class="gp__stage">{stage}</li>)}
+  </ol>
+
+  <p class="gp__caption">{panel.caption}</p>
+</figure>
+
+<style>
+  .gp {
+    margin: 0;
+    padding: var(--s-6);
+    border: 1px solid var(--gold-line);
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(212, 175, 55, 0.06), transparent 60%),
+      rgba(17, 24, 39, 0.92);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.9);
+  }
+
+  .gp__head { display: flex; align-items: center; justify-content: space-between; }
+  .gp__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .gp__chart { width: 100%; height: auto; margin-top: var(--s-5); display: block; }
+
+  .gp__stages {
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-3);
+  }
+  .gp__stage {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+    text-align: center;
+  }
+  .gp__stage:first-child { text-align: left; }
+  .gp__stage:last-child { text-align: right; color: var(--amber); }
+
+  .gp__caption {
+    margin-top: var(--s-4);
+    font-size: var(--fs-small);
+    color: var(--text-3);
+  }
+
+  /* El trazo se dibuja al entrar, una sola vez. */
+  .gp__line {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+  }
+  .gp__area, .gp__dots circle { opacity: 0; }
+
+  :global([data-revealed='true']) .gp__line {
+    animation: gp-draw 1.5s var(--ease, ease-out) 0.25s forwards;
+  }
+  :global([data-revealed='true']) .gp__area {
+    animation: gp-in 0.9s var(--ease, ease-out) 1.1s forwards;
+  }
+  :global([data-revealed='true']) .gp__dots circle {
+    animation: gp-in 0.4s var(--ease, ease-out) forwards;
+  }
+  :global([data-revealed='true']) .gp__dots circle:nth-child(1) { animation-delay: 0.5s; }
+  :global([data-revealed='true']) .gp__dots circle:nth-child(2) { animation-delay: 1.0s; }
+  :global([data-revealed='true']) .gp__dots circle:nth-child(3) { animation-delay: 1.5s; }
+
+  @keyframes gp-draw { to { stroke-dashoffset: 0; } }
+  @keyframes gp-in   { to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gp__line { stroke-dashoffset: 0; }
+    .gp__area, .gp__dots circle { opacity: 1; }
+    .gp__line, .gp__area, .gp__dots circle { animation: none !important; }
+  }
+</style>

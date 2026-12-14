@@ -41,6 +41,11 @@ export const es: Dictionary = {
     ctaSecondary: 'Escríbenos por WhatsApp',
     visualAlt:
       'Mapa de contorno de Latinoamérica con México y Colombia marcados como mercados prioritarios.',
+    panel: {
+      label: 'El camino hasta el depósito',
+      caption: 'Cada etapa se mide por fuente.',
+      stages: ['Alcance', 'Comunidad', 'FTD'],
+    },
   },
 
   scope: {

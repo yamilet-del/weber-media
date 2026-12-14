@@ -1,5 +1,6 @@
 ---
 import LatamMap from './LatamMap.astro';
+import GrowthPanel from './GrowthPanel.astro';
 import Icon from './Icon.astro';
 import { t, type Locale } from '../i18n';
 import { whatsappLink } from '../config';
@@ -38,8 +39,11 @@ const dict = t(locale);
       </div>
     </div>
 
-    <div class="hero__visual" aria-hidden="false">
+    <div class="hero__visual" data-reveal>
       <LatamMap label={dict.hero.visualAlt} />
+      <div class="hero__panel">
+        <GrowthPanel locale={locale} />
+      </div>
     </div>
   </div>
 </section>

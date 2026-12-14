@@ -16,8 +16,8 @@ const dict = t(locale);
     </div>
 
     <div class="tiers__grid">
-      {dict.tiers.items.map((tier) => (
-        <article class={`tier${tier.featured ? ' tier--featured' : ''}`} data-reveal>
+      {dict.tiers.items.map((tier, i) => (
+        <article class={`tier${tier.featured ? ' tier--featured' : ''}`} data-reveal style={`--reveal-i: ${i}`}>
           {tier.featured && <p class="tier__badge">{dict.tiers.badge}</p>}
 
           <p class="tier__rank">{tier.rank}</p>

@@ -1,5 +1,5 @@
 ---
-import ServiceGlyph from './ServiceGlyph.astro';
+import ServiceVisual from './ServiceVisual.astro';
 import Icon from './Icon.astro';
 import { t, type Locale } from '../i18n';
 
@@ -18,14 +18,18 @@ const dict = t(locale);
 
     <div class="services__list">
       {dict.services.items.map((item, i) => (
-        <article class={`service${i % 2 === 1 ? ' service--flip' : ''}`} data-reveal>
-          <p class="service__num">{item.num}</p>
+        <article
+          class={`service${i % 2 === 1 ? ' service--flip' : ''}`}
+          data-reveal
+          style={`--reveal-i: ${i}`}
+        >
           <div class="service__body">
+            <p class="service__num">{item.num}</p>
             <h3 class="service__title">{item.title}</h3>
             <p class="service__text">{item.text}</p>
           </div>
-          <div class="service__glyph" aria-hidden="true">
-            <ServiceGlyph name={item.glyph} />
+          <div class="service__visual" aria-hidden="true">
+            <ServiceVisual name={item.glyph} />
           </div>
         </article>
       ))}

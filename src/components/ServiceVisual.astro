@@ -1,0 +1,251 @@
+---
+/**
+ * Visuales de cada pilar de servicio. Vectoriales y construidos a medida:
+ * pesan unos pocos kilobytes, escalan sin perder nitidez y usan la paleta
+ * del sitio, asi que no entra ni una foto de archivo.
+ *
+ * Son decorativos: el significado lo lleva el titulo de cada servicio.
+ */
+interface Props {
+  name: 'creators' | 'community' | 'funnels';
+}
+const { name } = Astro.props;
+---
+
+{name === 'creators' && (
+  <svg class="sv" viewBox="0 0 380 300" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sv-card" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1A2437" />
+        <stop offset="1" stop-color="#121B2C" />
+      </linearGradient>
+    </defs>
+
+    {/* Tarjetas de creador, en cascada */}
+    <g class="sv-card sv-card--back">
+      <rect x="52" y="34" width="250" height="78" rx="12"
+            fill="url(#sv-card)" stroke="rgba(255,255,255,.10)" />
+      <circle cx="86" cy="73" r="17" fill="rgba(212,175,55,.14)" stroke="rgba(212,175,55,.35)" />
+      <path d="M82 66.5v13l11-6.5z" fill="#D4AF37" />
+      <rect x="116" y="62" width="104" height="7" rx="3.5" fill="rgba(255,255,255,.26)" />
+      <rect x="116" y="76" width="64" height="6" rx="3" fill="rgba(255,255,255,.13)" />
+      <g class="sv-spark">
+        <path d="M238 84l12-9 11 6 14-17" stroke="#F59E0B" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    <g class="sv-card sv-card--mid">
+      <rect x="38" y="112" width="276" height="80" rx="12"
+            fill="url(#sv-card)" stroke="rgba(255,255,255,.13)" />
+      <circle cx="74" cy="152" r="18" fill="rgba(245,158,11,.14)" stroke="rgba(245,158,11,.38)" />
+      <path d="M70 145v14l12-7z" fill="#F59E0B" />
+      <rect x="106" y="140" width="118" height="8" rx="4" fill="rgba(255,255,255,.34)" />
+      <rect x="106" y="155" width="76" height="6" rx="3" fill="rgba(255,255,255,.15)" />
+      {/* Barras de rendimiento */}
+      <g class="sv-bars">
+        <rect x="240" y="160" width="7" height="12" rx="3" fill="rgba(212,175,55,.45)" />
+        <rect x="252" y="152" width="7" height="20" rx="3" fill="rgba(212,175,55,.6)" />
+        <rect x="264" y="142" width="7" height="30" rx="3" fill="#D4AF37" />
+        <rect x="276" y="133" width="7" height="39" rx="3" fill="#F59E0B" />
+      </g>
+    </g>
+
+    {/* Codigo promocional: el rastro que conecta creador y deposito */}
+    <g class="sv-chip">
+      <rect x="92" y="212" width="196" height="46" rx="23"
+            fill="rgba(212,175,55,.10)" stroke="rgba(212,175,55,.42)" />
+      <path d="M121 228a7 7 0 100 14 7 7 0 000-14z" fill="none" stroke="#D4AF37" stroke-width="2" />
+      <path d="M114 235h-6M142 235h-7" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+      <rect x="152" y="227" width="60" height="7" rx="3.5" fill="rgba(212,175,55,.75)" />
+      <rect x="152" y="240" width="38" height="5" rx="2.5" fill="rgba(212,175,55,.38)" />
+      <path d="M232 235h22m0 0-6-6m6 6-6 6" stroke="#F59E0B" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </svg>
+)}
+
+{name === 'community' && (
+  <svg class="sv" viewBox="0 0 380 300" fill="none" aria-hidden="true" focusable="false">
+    {/* Enlaces de la red */}
+    <g stroke="rgba(212,175,55,.30)" stroke-width="1.5">
+      <path d="M190 150 96 86M190 150l94-64M190 150l-74 104M190 150l74 104M190 150V58" />
+    </g>
+
+    {/* Pulsos que salen del centro */}
+    <g class="sv-pulse">
+      <circle cx="190" cy="150" r="34" stroke="rgba(212,175,55,.55)" stroke-width="1.5" />
+      <circle cx="190" cy="150" r="34" stroke="rgba(212,175,55,.35)" stroke-width="1.5" />
+    </g>
+
+    {/* Nucleo */}
+    <circle cx="190" cy="150" r="34" fill="rgba(212,175,55,.12)" stroke="#D4AF37" stroke-width="2" />
+    <path d="M174 140l16 26 16-26" stroke="#F59E0B" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" />
+
+    {/* Miembros */}
+    <g class="sv-node">
+      <circle cx="96" cy="86" r="15" fill="#141D30" stroke="rgba(255,255,255,.3)" stroke-width="1.5" />
+      <circle cx="284" cy="86" r="15" fill="#141D30" stroke="rgba(255,255,255,.3)" stroke-width="1.5" />
+      <circle cx="116" cy="254" r="15" fill="#141D30" stroke="rgba(255,255,255,.3)" stroke-width="1.5" />
+      <circle cx="264" cy="254" r="15" fill="#141D30" stroke="rgba(255,255,255,.3)" stroke-width="1.5" />
+      <circle cx="190" cy="58" r="15" fill="#141D30" stroke="rgba(255,255,255,.3)" stroke-width="1.5" />
+    </g>
+    <g fill="rgba(255,255,255,.55)">
+      <circle cx="96" cy="82" r="4.5" /><circle cx="284" cy="82" r="4.5" />
+      <circle cx="116" cy="250" r="4.5" /><circle cx="264" cy="250" r="4.5" />
+      <circle cx="190" cy="54" r="4.5" />
+    </g>
+    <g fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-linecap="round">
+      <path d="M90 93c1.8-3 4-4.5 6-4.5s4.2 1.5 6 4.5" />
+      <path d="M278 93c1.8-3 4-4.5 6-4.5s4.2 1.5 6 4.5" />
+      <path d="M110 261c1.8-3 4-4.5 6-4.5s4.2 1.5 6 4.5" />
+      <path d="M258 261c1.8-3 4-4.5 6-4.5s4.2 1.5 6 4.5" />
+      <path d="M184 65c1.8-3 4-4.5 6-4.5s4.2 1.5 6 4.5" />
+    </g>
+
+    {/* Conversacion viva, 24/7 */}
+    <g class="sv-chat">
+      <rect x="20" y="150" width="58" height="34" rx="12"
+            fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)" />
+      <circle cx="37" cy="167" r="2.6" fill="rgba(212,175,55,.85)" />
+      <circle cx="49" cy="167" r="2.6" fill="rgba(212,175,55,.6)" />
+      <circle cx="61" cy="167" r="2.6" fill="rgba(212,175,55,.35)" />
+    </g>
+    <g class="sv-chat sv-chat--alt">
+      <rect x="302" y="150" width="58" height="34" rx="12"
+            fill="rgba(245,158,11,.10)" stroke="rgba(245,158,11,.28)" />
+      <circle cx="319" cy="167" r="2.6" fill="rgba(245,158,11,.85)" />
+      <circle cx="331" cy="167" r="2.6" fill="rgba(245,158,11,.6)" />
+      <circle cx="343" cy="167" r="2.6" fill="rgba(245,158,11,.35)" />
+    </g>
+  </svg>
+)}
+
+{name === 'funnels' && (
+  <svg class="sv" viewBox="0 0 380 300" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sv-funnel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(212,175,55,.30)" />
+        <stop offset="1" stop-color="rgba(245,158,11,.08)" />
+      </linearGradient>
+      <clipPath id="sv-clip">
+        <path d="M44 40h292l-104 118v74l-84 34v-108z" />
+      </clipPath>
+    </defs>
+
+    {/* Fuentes de trafico */}
+    <g class="sv-src">
+      <rect x="44" y="12" width="78" height="22" rx="11"
+            fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)" />
+      <rect x="151" y="12" width="78" height="22" rx="11"
+            fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)" />
+      <rect x="258" y="12" width="78" height="22" rx="11"
+            fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)" />
+      <g fill="rgba(255,255,255,.42)">
+        <rect x="58" y="20" width="50" height="6" rx="3" />
+        <rect x="165" y="20" width="50" height="6" rx="3" />
+        <rect x="272" y="20" width="50" height="6" rx="3" />
+      </g>
+    </g>
+
+    {/* El embudo */}
+    <path d="M44 40h292l-104 118v74l-84 34v-108z"
+          fill="url(#sv-funnel)" stroke="rgba(212,175,55,.45)" stroke-width="1.5"
+          stroke-linejoin="round" />
+
+    {/* Prospectos que descienden */}
+    <g clip-path="url(#sv-clip)" class="sv-flow">
+      <circle cx="110" cy="0" r="5" fill="rgba(245,158,11,.85)" />
+      <circle cx="190" cy="0" r="5" fill="rgba(212,175,55,.9)" />
+      <circle cx="268" cy="0" r="5" fill="rgba(245,158,11,.65)" />
+    </g>
+
+    {/* Cortes de etapa */}
+    <g stroke="rgba(255,255,255,.14)" stroke-width="1" stroke-dasharray="4 5">
+      <path d="M72 92h236M106 136h168" />
+    </g>
+
+    {/* Respuesta instantanea por WhatsApp */}
+    <g class="sv-wa">
+      <rect x="112" y="244" width="156" height="46" rx="23"
+            fill="rgba(212,175,55,.12)" stroke="rgba(212,175,55,.45)" />
+      <path d="M143 258a11 11 0 00-9.4 16.8l-1.6 5.6 5.8-1.5A11 11 0 10143 258z"
+            fill="none" stroke="#D4AF37" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="166" y="261" width="56" height="7" rx="3.5" fill="rgba(212,175,55,.72)" />
+      <rect x="166" y="274" width="34" height="5" rx="2.5" fill="rgba(212,175,55,.36)" />
+      <path d="M236 267.5l5 5 9-10" stroke="#F59E0B" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </svg>
+)}
+
+<style>
+  .sv { width: 100%; height: auto; display: block; overflow: visible; }
+
+  /* --- Tarjetas de creador ------------------------------------------- */
+  .sv-card { transform-origin: 190px 150px; }
+  .sv-chip { transform-origin: 190px 235px; }
+
+  /* --- Comunidad ------------------------------------------------------ */
+  .sv-pulse circle { transform-origin: 190px 150px; opacity: 0; }
+
+  /* --- Embudo --------------------------------------------------------- */
+  .sv-flow circle { opacity: 0; }
+
+  /* ===================================================================
+     Movimiento. Solo arranca cuando la seccion ya es visible: la clase
+     la pone el observador que revela cada bloque.
+     =================================================================== */
+  :global([data-revealed='true']) .sv-pulse circle {
+    animation: sv-ripple 3.6s var(--ease, ease-out) infinite;
+  }
+  :global([data-revealed='true']) .sv-pulse circle:nth-child(2) {
+    animation-delay: 1.8s;
+  }
+
+  :global([data-revealed='true']) .sv-flow circle {
+    animation: sv-drop 3.2s ease-in infinite;
+  }
+  :global([data-revealed='true']) .sv-flow circle:nth-child(2) { animation-delay: 1.1s; }
+  :global([data-revealed='true']) .sv-flow circle:nth-child(3) { animation-delay: 2.2s; }
+
+  :global([data-revealed='true']) .sv-bars rect {
+    animation: sv-rise 2.8s var(--ease, ease-out) infinite;
+    transform-origin: bottom;
+  }
+  :global([data-revealed='true']) .sv-bars rect:nth-child(2) { animation-delay: 0.12s; }
+  :global([data-revealed='true']) .sv-bars rect:nth-child(3) { animation-delay: 0.24s; }
+  :global([data-revealed='true']) .sv-bars rect:nth-child(4) { animation-delay: 0.36s; }
+
+  :global([data-revealed='true']) .sv-chat { animation: sv-float 4.5s ease-in-out infinite; }
+  :global([data-revealed='true']) .sv-chat--alt { animation-delay: 2.2s; }
+
+  @keyframes sv-ripple {
+    0%   { transform: scale(1);   opacity: 0.65; }
+    70%  { transform: scale(2.4); opacity: 0; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes sv-drop {
+    0%   { transform: translateY(40px);  opacity: 0; }
+    18%  { opacity: 1; }
+    82%  { opacity: 1; }
+    100% { transform: translateY(250px); opacity: 0; }
+  }
+  @keyframes sv-rise {
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(0.62); }
+  }
+  @keyframes sv-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sv-pulse circle,
+    .sv-flow circle { opacity: 0.5; animation: none !important; }
+    .sv-bars rect,
+    .sv-chat { animation: none !important; }
+  }
+</style>

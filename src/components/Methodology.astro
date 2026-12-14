@@ -16,7 +16,7 @@ const dict = t(locale);
 
     <ol class="method__steps">
       {dict.methodology.steps.map((step, i) => (
-        <li class="step" data-reveal>
+        <li class="step" data-reveal style={`--reveal-i: ${i}`}>
           <span class="step__dot" aria-hidden="true"></span>
           <p class="step__num">{String(i + 1).padStart(2, '0')}</p>
           <h3 class="step__title">{step.title}</h3>

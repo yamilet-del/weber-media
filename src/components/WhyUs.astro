@@ -16,7 +16,7 @@ const dict = t(locale);
 
     <div class="why__grid">
       {dict.why.items.map((item, i) => (
-        <div class="why__item" data-reveal>
+        <div class="why__item" data-reveal style={`--reveal-i: ${i}`}>
           <p class="why__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
           <h3 class="why__title">{item.title}</h3>
           <p class="why__text">{item.text}</p>

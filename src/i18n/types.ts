@@ -28,6 +28,11 @@ export interface Dictionary {
     ctaPrimary: string;
     ctaSecondary: string;
     visualAlt: string;
+    panel: {
+      label: string;
+      caption: string;
+      stages: [string, string, string];
+    };
   };
   scope: {
     srTitle: string;

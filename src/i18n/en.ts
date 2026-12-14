@@ -41,6 +41,11 @@ export const en: Dictionary = {
     ctaSecondary: 'Message us on WhatsApp',
     visualAlt:
       'Outline map of Latin America with Mexico and Colombia highlighted as priority markets.',
+    panel: {
+      label: 'The path to a deposit',
+      caption: 'Every stage is measured per source.',
+      stages: ['Reach', 'Community', 'FTD'],
+    },
   },
 
   scope: {
