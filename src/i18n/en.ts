@@ -262,6 +262,7 @@ export const en: Dictionary = {
 
   whatsapp: {
     label: 'Chat with Weber Media on WhatsApp',
+    float: 'Chat with us',
     message: 'Hi Weber Media, I would like to talk about trader acquisition for my brokerage.',
   },
 

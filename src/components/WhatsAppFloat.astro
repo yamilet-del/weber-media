@@ -15,10 +15,10 @@ const dict = t(locale);
   target="_blank"
   rel="noopener"
   aria-label={dict.whatsapp.label}
-  title={dict.whatsapp.label}
   data-cta="whatsapp-float"
   data-whatsapp
   data-shift="false"
 >
-  <Icon name="whatsapp" size={26} />
+  <span class="wa__mark" aria-hidden="true"><Icon name="whatsapp" size={22} /></span>
+  <span class="wa__label">{dict.whatsapp.float}</span>
 </a>

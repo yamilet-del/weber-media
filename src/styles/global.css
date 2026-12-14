@@ -940,24 +940,58 @@
     right: max(var(--s-4), env(safe-area-inset-right));
     bottom: max(var(--s-4), env(safe-area-inset-bottom));
     z-index: 90;
-    width: 56px;
-    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: 8px;
+    border-radius: 999px;
+    /* Panel translucido en vez de circulo con aro: el boton se apoya en la
+       pagina en lugar de flotar como una insignia pegada encima. */
+    background: rgba(17, 24, 39, 0.9);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid var(--line-strong);
+    color: var(--gold);
+    box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.92);
+    transition: transform var(--dur) var(--ease),
+                border-color var(--dur) var(--ease),
+                background-color var(--dur) var(--ease);
+  }
+  .wa__mark {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
     border-radius: 50%;
-    background: var(--surface);
-    border: 1px solid var(--gold);
-    color: var(--white);
-    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.8);
-    transition: transform var(--dur) var(--ease),
-                background-color var(--dur) var(--ease);
+    background: var(--gold-wash);
+    transition: background-color var(--dur) var(--ease),
+                color var(--dur) var(--ease);
+  }
+  .wa svg { width: 22px; height: 22px; }
+  /* La etiqueta solo cabe de tablet en adelante; en movil queda el disco. */
+  .wa__label { display: none; }
+  @media (min-width: 768px) {
+    .wa { padding-right: var(--s-4); }
+    .wa__label {
+      display: inline;
+      font-size: var(--fs-small);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--text-1);
+      white-space: nowrap;
+    }
   }
   @media (min-width: 1024px) {
     .wa { right: var(--s-5); bottom: var(--s-5); }
   }
-  .wa:hover { background: var(--gold); color: var(--bg); transform: translateY(-2px); }
-  .wa svg { width: 26px; height: 26px; }
+  .wa:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold-line);
+    background: rgba(20, 29, 48, 0.94);
+  }
+  .wa:hover .wa__mark { background: var(--gold); color: var(--bg); }
 
   /* Se aparta cuando el envio del formulario esta en pantalla */
   .wa[data-shift='true'] { transform: translateY(-72px); }

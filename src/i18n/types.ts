@@ -111,6 +111,7 @@ export interface Dictionary {
   };
   whatsapp: {
     label: string;
+    float: string;
     message: string;
   };
   thankYou: {
