@@ -260,6 +260,21 @@ export const es: Dictionary = {
     message: 'Hola Weber Media, quiero hablar sobre adquisición de traders para mi broker.',
   },
 
+  thankYou: {
+    metaTitle: 'Gracias — Weber Media',
+    eyebrow: 'Solicitud recibida',
+    heading: 'Gracias. Tu solicitud de llamada ya está con nosotros.',
+    body: 'Recibimos tus datos y una copia llegó a nuestro equipo en contact@webermedia.io. Te respondemos en un día hábil.',
+    nextHead: 'Qué sigue',
+    next: [
+      'Revisamos tu broker, tus mercados objetivo y tu meta mensual de FTDs.',
+      'Un estratega te contacta para acordar la hora de la llamada.',
+      'Recibes una propuesta ajustada a tu operación, sin precios públicos.',
+    ],
+    whatsappCta: 'Hablar ahora por WhatsApp',
+    back: 'Volver al inicio',
+  },
+
   legalPage: {
     privacyTitle: 'Aviso de privacidad',
     termsTitle: 'Términos del servicio',

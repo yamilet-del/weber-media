@@ -6,9 +6,12 @@ interface Props {
   locale: Locale;
   /** Ruta actual sin idioma, para que el selector no pierda la pagina. */
   slug?: string;
+  /** Rutas por idioma, cuando la URL cambia de idioma a idioma. */
+  slugs?: Partial<Record<Locale, string>>;
 }
 
-const { locale, slug = '' } = Astro.props;
+const { locale, slug = '', slugs } = Astro.props;
+const slugFor = (l: Locale): string => slugs?.[l] ?? slug;
 const dict = t(locale);
 const home = localeHome(locale);
 
@@ -37,7 +40,7 @@ const links = [
         {LOCALES.map((l) => (
           <a
             class="lang__opt"
-            href={localePath(l, slug)}
+            href={localePath(l, slugFor(l))}
             hreflang={l}
             lang={l}
             aria-current={l === locale ? 'true' : undefined}

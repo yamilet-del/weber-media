@@ -49,3 +49,6 @@ desktop.ini
 .idea/
 *.swp
 *~
+
+.vercel
+.env*

@@ -250,6 +250,10 @@ if (form && status) {
       submit.textContent = submit.dataset.labelBusy ?? '';
     }
 
+    /* Si el envio termina en la pagina de gracias no se restaura el boton:
+       la navegacion ya esta en marcha y el formulario desaparece. */
+    let leaving = false;
+
     try {
       const payload = Object.fromEntries(data.entries());
       delete (payload as Record<string, unknown>).website;
@@ -274,14 +278,25 @@ if (form && status) {
         if (wrap) wrap.dataset.invalid = 'false';
         control.setAttribute('aria-invalid', 'false');
       });
+
+      /* Pagina de gracias. Se espera un instante para que la medicion
+         alcance a salir antes de abandonar la pagina. Sin URL definida,
+         el formulario se queda con el mensaje de exito en linea. */
+      const successUrl = (form.dataset.successUrl ?? '').trim();
+      if (successUrl) {
+        leaving = true;
+        window.setTimeout(() => window.location.assign(successUrl), 250);
+      }
     } catch {
       setStatus('error');
     } finally {
-      if (submit) {
-        submit.dataset.busy = 'false';
-        submit.textContent = submit.dataset.label ?? '';
+      if (!leaving) {
+        if (submit) {
+          submit.dataset.busy = 'false';
+          submit.textContent = submit.dataset.label ?? '';
+        }
+        status.scrollIntoView({ block: 'nearest' });
       }
-      status.scrollIntoView({ block: 'nearest' });
     }
   });
 }

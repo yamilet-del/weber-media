@@ -1,0 +1,140 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import WhatsAppFloat from './WhatsAppFloat.astro';
+import Icon from './Icon.astro';
+import { t, localeHome, type Locale } from '../i18n';
+import { whatsappLink } from '../config';
+
+interface Props {
+  locale: Locale;
+  slugs: Partial<Record<Locale, string>>;
+}
+
+const { locale, slugs } = Astro.props;
+const dict = t(locale);
+const ty = dict.thankYou;
+---
+
+<Header locale={locale} slugs={slugs} />
+
+<main id="main" class="thanks">
+  <div class="container thanks__inner">
+    <span class="thanks__mark" aria-hidden="true">
+      <Icon name="success" size={30} />
+    </span>
+
+    <p class="eyebrow">{ty.eyebrow}</p>
+    <h1 class="thanks__title">{ty.heading}</h1>
+    <p class="thanks__body">{ty.body}</p>
+
+    <section class="thanks__next" aria-labelledby="next-head">
+      <h2 class="thanks__next-head" id="next-head">{ty.nextHead}</h2>
+      <ol class="thanks__list">
+        {ty.next.map((step, i) => (
+          <li class="thanks__step">
+            <span class="thanks__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <p class="thanks__actions">
+      <a
+        class="btn btn--primary"
+        href={whatsappLink(dict.whatsapp.message)}
+        target="_blank"
+        rel="noopener"
+        data-cta="thankyou-whatsapp"
+        data-whatsapp
+      >
+        {ty.whatsappCta}
+      </a>
+      <a class="btn btn--ghost" href={localeHome(locale)} data-cta="thankyou-home">
+        {ty.back}
+        <Icon name="arrow" size={18} />
+      </a>
+    </p>
+  </div>
+</main>
+
+<Footer locale={locale} />
+<WhatsAppFloat locale={locale} />
+
+<script>
+  import '../scripts/site';
+</script>
+
+<style>
+  .thanks {
+    padding-top: calc(var(--header-h) + var(--s-8));
+    padding-bottom: var(--s-9);
+  }
+  .thanks__inner { max-width: 66ch; }
+
+  .thanks__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: var(--s-6);
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    background: var(--gold-wash);
+    color: var(--gold);
+  }
+
+  .thanks__title {
+    margin-top: var(--s-4);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--tr-h2);
+    text-wrap: balance;
+  }
+  .thanks__body {
+    margin-top: var(--s-5);
+    color: var(--text-2);
+    font-size: var(--fs-lead);
+  }
+
+  .thanks__next {
+    margin-top: var(--s-8);
+    padding: var(--s-7);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg, 14px);
+    background: var(--surface);
+  }
+  .thanks__next-head {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+  .thanks__list {
+    margin: var(--s-5) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--s-5);
+  }
+  .thanks__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s-4);
+    align-items: start;
+    color: var(--text-2);
+  }
+  .thanks__num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .thanks__actions {
+    margin-top: var(--s-7);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-5);
+  }
+</style>

@@ -108,6 +108,17 @@ export interface Dictionary {
     label: string;
     message: string;
   };
+  thankYou: {
+    metaTitle: string;
+    eyebrow: string;
+    heading: string;
+    body: string;
+    nextHead: string;
+    next: string[];
+    whatsappCta: string;
+    back: string;
+  };
+
   legalPage: {
     privacyTitle: string;
     termsTitle: string;

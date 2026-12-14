@@ -10,23 +10,32 @@ interface Props {
   locale: Locale;
   /** Ruta sin idioma ni barras, p. ej. '' o 'legal/privacy-policy'. */
   slug?: string;
+  /**
+   * Rutas por idioma, cuando la URL cambia de idioma a idioma
+   * (p. ej. 'thank-you' en EN y 'gracias' en ES). Si falta un idioma,
+   * se usa `slug`.
+   */
+  slugs?: Partial<Record<Locale, string>>;
   title?: string;
   description?: string;
   noindex?: boolean;
 }
 
-const { locale, slug = '', title, description, noindex = false } = Astro.props;
+const { locale, slug = '', slugs, title, description, noindex = false } = Astro.props;
 const dict = t(locale);
+
+/** Ruta de esta pagina en un idioma concreto. */
+const slugFor = (l: Locale): string => slugs?.[l] ?? slug;
 
 const pageTitle = title ?? dict.meta.title;
 const pageDescription = description ?? dict.meta.description;
 
-const canonical = new URL(localePath(locale, slug), SITE.domain).href;
+const canonical = new URL(localePath(locale, slugFor(locale)), SITE.domain).href;
 const alternates = LOCALES.map((l) => ({
   hreflang: l,
-  href: new URL(localePath(l, slug), SITE.domain).href,
+  href: new URL(localePath(l, slugFor(l)), SITE.domain).href,
 }));
-const xDefault = new URL(localePath(DEFAULT_LOCALE, slug), SITE.domain).href;
+const xDefault = new URL(localePath(DEFAULT_LOCALE, slugFor(DEFAULT_LOCALE)), SITE.domain).href;
 const ogImage = new URL('/og-image.png', SITE.domain).href;
 
 /**

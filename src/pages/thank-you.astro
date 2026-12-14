@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import ThankYou from '../components/ThankYou.astro';
+import { t, type Locale } from '../i18n';
+
+const locale = 'en' as const;
+const dict = t(locale);
+
+/** La URL cambia de idioma a idioma: /thank-you/ y /es/gracias/. */
+const slugs: Partial<Record<Locale, string>> = { en: 'thank-you', es: 'gracias' };
+---
+
+<Base
+  locale={locale}
+  slugs={slugs}
+  title={dict.thankYou.metaTitle}
+  description={dict.thankYou.body}
+  noindex
+>
+  <ThankYou locale={locale} slugs={slugs} />
+</Base>
