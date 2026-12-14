@@ -60,7 +60,18 @@ export const GTM_ID = (import.meta.env.PUBLIC_GTM_ID ?? '').trim();
  * Endpoint real del formulario. Vacio = el formulario valida pero avisa
  * que la entrega no esta configurada. Nunca simula un envio correcto.
  */
-export const LEAD_ENDPOINT = (import.meta.env.PUBLIC_LEAD_ENDPOINT ?? '').trim();
+export const LEAD_ENDPOINT = ((): string => {
+  const raw = (import.meta.env.PUBLIC_LEAD_ENDPOINT ?? '').trim();
+  if (!raw) return '';
+  /*
+   * La funcion se publica en una ruta con barra final. Sin ella el POST
+   * recibe un 308 y el envio se queda colgado, asi que la barra se anade
+   * aqui en vez de confiar en como se escribio la variable.
+   */
+  const isPath = raw.startsWith('/') || /^https?:\/\//.test(raw);
+  if (!isPath || raw.includes('?') || raw.endsWith('/')) return raw;
+  return raw + '/';
+})();
 
 /**
  * Indexacion: cerrada por defecto, con doble cerrojo.
