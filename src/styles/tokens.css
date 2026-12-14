@@ -27,10 +27,6 @@
      Nunca comunica solo por color (siempre icono + texto). */
   --danger: #F87171;
 
-  /* --- Color: identidad (solo logo / favicon) ----------------------------- */
-  --brand-navy: #112942;
-  --brand-teal: #007C78;
-
   /* --- Tipografia --------------------------------------------------------- */
   --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
