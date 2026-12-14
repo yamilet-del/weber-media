@@ -46,6 +46,39 @@ const dict = t(locale);
       ))}
     </div>
 
+    {/* Nivel 4 fuera de la reja: es el unico con precio publicado y apunta a
+        otro comprador, asi que se lee como un bloque aparte y no como una
+        cuarta columna que rompa la comparacion de los tres paquetes. */}
+    <article class="ent" data-reveal>
+      <div class="ent__head">
+        <p class="tier__rank">{dict.tiers.enterprise.rank}</p>
+        <h3 class="ent__name">{dict.tiers.enterprise.name}</h3>
+        <p class="ent__audience">{dict.tiers.enterprise.audience}</p>
+        <p class="ent__kicker">{dict.tiers.enterprise.kicker}</p>
+        <p class="ent__price">{dict.tiers.enterprise.price}</p>
+        <p class="ent__note">{dict.tiers.enterprise.priceNote}</p>
+      </div>
+
+      <div class="ent__body">
+        <ul class="tier__features">
+          {dict.tiers.enterprise.features.map((feature) => (
+            <li class="tier__feature">
+              <Icon name="check" size={18} />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          class="btn btn--primary ent__cta"
+          href="#contact"
+          data-cta="tier-enterprise-custom-engine"
+        >
+          {dict.tiers.enterprise.cta}
+        </a>
+      </div>
+    </article>
+
     <p class="form__note" style="margin-top: var(--s-5)" data-reveal>{dict.tiers.note}</p>
   </div>
 </section>

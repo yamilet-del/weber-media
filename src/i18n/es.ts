@@ -142,9 +142,9 @@ export const es: Dictionary = {
 
   tiers: {
     eyebrow: 'Paquetes B2B',
-    title: 'Tres formas de operar el motor',
+    title: 'Cuatro formas de operar el motor',
     intro:
-      'Cada nivel incluye el anterior. El alcance se define por broker, por eso no hay precios públicos.',
+      'Cada nivel incluye el anterior. Los tres primeros se cotizan por broker; el nivel Enterprise y los módulos adicionales tienen precio de entrada publicado.',
     badge: 'Más solicitado',
     cta: 'Solicitar propuesta',
     note: 'El alcance y la inversión se definen durante la llamada estratégica.',
@@ -185,6 +185,67 @@ export const es: Dictionary = {
         ],
       },
     ],
+
+    enterprise: {
+      rank: 'Nivel 4',
+      name: 'Enterprise Custom Engine',
+      audience: 'Empresas públicas y brókers globales',
+      kicker:
+        'Adquisición de FTDs a gran escala, estricto cumplimiento regulatorio e integración completa con CRM en toda Latinoamérica.',
+      features: [
+        'Producción de UGC y video localizado de alto volumen (60-80 variaciones/mes) en español y portugués',
+        '15-20 creadores financieros verificados y aprobados bajo cumplimiento regulatorio en los mercados clave de LatAm',
+        'Pod de Conversión con IA dedicado + 3-4 especialistas nativos en retención y FTDs en LatAm',
+        'Integración completa de CRM/API con niveles personalizados de escalamiento basados en rendimiento',
+      ],
+      price: 'Desde $22,500 USD / mes',
+      priceNote: '+ Onboarding personalizado y niveles de rendimiento por FTD',
+      cta: 'Agendar consulta Enterprise',
+    },
+  },
+
+  addons: {
+    eyebrow: 'Módulos adicionales',
+    title: 'Soporte LatAm 24/7 y conversión',
+    intro: 'Cobertura de soporte y conversión que se suma a cualquier paquete.',
+    items: [
+      {
+        rank: 'Nivel 1',
+        name: 'LatAm AI Support Desk',
+        price: '$1,500 USD / mes',
+        setup: '+ $750 de setup único',
+        features: [
+          'Línea oficial de WhatsApp Business (+52) y Live Chat integrados en tu web y CRM',
+          'Agente de IA bilingüe 24/7 entrenado con las reglas de tu bróker o prop firm',
+          'Enrutamiento inteligente de casos complejos a tu equipo interno',
+        ],
+      },
+      {
+        rank: 'Nivel 2',
+        name: 'Full AI + Agente Humano Dedicado',
+        price: '$3,200 USD / mes',
+        setup: '+ $1,200 de setup único',
+        features: [
+          'Todo lo del Nivel 1',
+          '1 agente humano nativo en español (turno completo de 8 hrs/día en horario LatAm) que resuelve cada consulta compleja que la IA escala',
+          'Acompañamiento de FTDs, soporte de cuentas y moderación activa en Discord/Telegram',
+        ],
+      },
+    ],
+    scalingHead: 'Escalamiento bajo demanda',
+    scaling: [
+      {
+        name: 'Agente humano adicional',
+        price: '+$1,850 USD / mes por agente extra',
+        note: '+$350 de onboarding único, para cobertura de 16 hrs o 24/7',
+      },
+      {
+        name: 'Paquete Desk completo (3+ agentes)',
+        price: '+$1,650 USD / mes por agente',
+        note: 'Cobertura total 24/7 con supervisión de calidad',
+      },
+    ],
+    cta: 'Solicitar propuesta',
   },
 
   contact: {
@@ -254,7 +315,6 @@ export const es: Dictionary = {
     contactHead: 'Contacto',
     privacy: 'Aviso de privacidad',
     terms: 'Términos del servicio',
-    pendingTag: 'pendiente',
     copyright: '© 2026 Weber Media. Todos los derechos reservados.',
     disclaimer:
       'Weber Media presta servicios de marketing y adquisición B2B para marcas financieras. No ofrecemos asesoría de inversión, intermediación bursátil ni servicios de trading.',
@@ -282,10 +342,55 @@ export const es: Dictionary = {
   },
 
   legalPage: {
-    privacyTitle: 'Aviso de privacidad',
-    termsTitle: 'Términos del servicio',
-    heading: 'Documento en preparación',
-    body: 'Este documento aún no ha sido proporcionado y está pendiente de publicación. Para cualquier duda sobre el tratamiento de tu información, escribe a contact@webermedia.io.',
+    updated: 'Última actualización: diciembre de 2026',
     back: 'Volver al inicio',
+
+    privacy: {
+      title: 'Aviso de privacidad',
+      summary:
+        'Cómo Weber Media recopila, usa y protege los datos de contacto corporativos enviados desde webermedia.io.',
+      sections: [
+        {
+          heading: 'Información que recopilamos',
+          body: 'Weber Media («nosotros») opera webermedia.io y presta servicios B2B de marketing digital, gestión de creadores y adquisición de traders a brokers financieros y firmas de prop trading. Cuando solicitas una llamada estratégica o nos contactas, recopilamos tu nombre, el nombre de tu empresa, tu correo corporativo, tu teléfono o WhatsApp y tus objetivos de adquisición.',
+        },
+        {
+          heading: 'Cómo usamos tu información',
+          body: 'Usamos la información únicamente para responder tu consulta, preparar propuestas de marketing a la medida, agendar consultorías estratégicas y comunicarnos sobre posibles alianzas B2B. No vendemos, rentamos ni intercambiamos tus datos de contacto corporativos con terceros.',
+        },
+        {
+          heading: 'Seguridad de los datos y herramientas de terceros',
+          body: 'Usamos comunicación cifrada e infraestructura de correo de estándar industrial (incluidos Microsoft 365 y Resend) para procesar las consultas de forma segura.',
+        },
+        {
+          heading: 'Tus derechos y contacto',
+          body: 'Puedes solicitar el acceso, la corrección o la eliminación de tus datos de contacto empresariales en cualquier momento escribiendo a contact@webermedia.io.',
+        },
+      ],
+    },
+
+    terms: {
+      title: 'Términos del servicio',
+      summary:
+        'Los términos que rigen los servicios B2B de marketing, comunidad y adquisición de traders de Weber Media.',
+      sections: [
+        {
+          heading: 'Alcance de los servicios',
+          body: 'Weber Media presta servicios B2B de marketing, gestión de redes de influencers, operación de comunidades y embudos de conversión exclusivamente a entidades corporativas (brokers de Forex, firmas de prop trading y empresas fintech).',
+        },
+        {
+          heading: 'Sin servicios financieros ni de intermediación',
+          body: 'Weber Media es estrictamente una agencia de marketing y crecimiento. No operamos como broker regulado, institución financiera, firma de prop trading ni asesor de inversiones, no aceptamos depósitos de clientes minoristas y no damos asesoría de inversión.',
+        },
+        {
+          heading: 'Propiedad intelectual y propuestas',
+          body: 'Todas las metodologías, arquitecturas de embudo, identidad de marca y contenidos de webermedia.io son propiedad de Weber Media. Cualquier precio, entregable o plazo que se converse durante una llamada estratégica queda sujeto a un Contrato Marco de Servicios (MSA) formal y por escrito.',
+        },
+        {
+          heading: 'Contacto',
+          body: 'Para consultas legales o de servicio, escribe a contact@webermedia.io.',
+        },
+      ],
+    },
   },
 };

@@ -754,6 +754,133 @@
   .tier__feature svg { width: 18px; height: 18px; margin-top: 3px; color: var(--gold); }
   .tier__cta { margin-top: var(--s-6); }
 
+  /* ---- Nivel Enterprise ---------------------------------------------------
+     Bloque ancho bajo la reja de tres. Borde dorado sin relleno fuerte: marca
+     jerarquia sin competir con la tarjeta "mas solicitada", que es la que
+     carga el acento solido. */
+  .ent {
+    margin-top: var(--s-5);
+    display: grid;
+    gap: var(--s-6);
+    padding: var(--s-6) var(--s-5);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius-card);
+    background: var(--surface-raised);
+  }
+  @media (min-width: 960px) {
+    .ent {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--s-8);
+      padding: var(--s-7) var(--s-6);
+    }
+  }
+  .ent__name {
+    margin-top: var(--s-2);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .ent__audience {
+    margin-top: var(--s-1);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--gold);
+  }
+  .ent__kicker {
+    margin-top: var(--s-4);
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .ent__price {
+    margin-top: var(--s-5);
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .ent__note {
+    margin-top: var(--s-1);
+    color: var(--text-3);
+    font-size: var(--fs-small);
+  }
+  .ent__body { display: flex; flex-direction: column; }
+  .ent__cta { margin-top: var(--s-6); align-self: start; }
+
+  /* ---- Modulos adicionales ------------------------------------------------ */
+  .addons__grid {
+    margin-top: clamp(40px, 6vw, 72px);
+    display: grid;
+    gap: var(--s-5);
+    align-items: stretch;
+  }
+  @media (min-width: 768px) {
+    .addons__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .addon {
+    display: flex;
+    flex-direction: column;
+    padding: var(--s-6) var(--s-5) var(--s-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+  .addon__name {
+    margin-top: var(--s-2);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .addon__price {
+    margin-top: var(--s-4);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .addon__setup {
+    margin-top: var(--s-1);
+    color: var(--text-3);
+    font-size: var(--fs-small);
+  }
+  .addon__cta { margin-top: var(--s-6); }
+
+  .addons__scaling {
+    margin-top: var(--s-6);
+    padding: var(--s-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+  .addons__scaling-head {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .addons__scaling-grid {
+    margin-top: var(--s-5);
+    display: grid;
+    gap: var(--s-5);
+  }
+  @media (min-width: 768px) {
+    .addons__scaling-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
+  }
+  .addons__scaling-row { border-left: 1px solid var(--gold-line); padding-left: var(--s-4); }
+  .addons__scaling-name { font-weight: 600; }
+  .addons__scaling-price {
+    margin-top: var(--s-1);
+    margin-left: 0;
+    color: var(--text-1);
+    font-variant-numeric: tabular-nums;
+  }
+  .addons__scaling-note {
+    margin-top: var(--s-1);
+    margin-left: 0;
+    color: var(--text-3);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
   /* ---- Contacto ----------------------------------------------------------- */
   .contact__grid { display: grid; gap: clamp(32px, 5vw, 64px); }
   @media (min-width: 960px) {

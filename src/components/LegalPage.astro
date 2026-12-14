@@ -9,20 +9,29 @@ import { SITE } from '../config';
 interface Props {
   locale: Locale;
   slug: string;
-  heading: string;
+  doc: 'privacy' | 'terms';
 }
 
-const { locale, slug, heading } = Astro.props;
+const { locale, slug, doc } = Astro.props;
 const dict = t(locale);
+const content = dict.legalPage[doc];
 ---
 
 <Header locale={locale} slug={slug} />
 
 <main id="main" class="legal">
   <div class="container legal__inner">
-    <p class="eyebrow">{heading}</p>
-    <h1 class="legal__title">{dict.legalPage.heading}</h1>
-    <p class="legal__body">{dict.legalPage.body}</p>
+    <p class="eyebrow">{dict.legalPage.updated}</p>
+    <h1 class="legal__title">{content.title}</h1>
+
+    <ol class="legal__sections">
+      {content.sections.map((section) => (
+        <li class="legal__section">
+          <h2 class="legal__section-head">{section.heading}</h2>
+          <p class="legal__section-body">{section.body}</p>
+        </li>
+      ))}
+    </ol>
 
     <p class="legal__actions">
       <a class="btn btn--secondary" href={localeHome(locale)}>
@@ -45,29 +54,55 @@ const dict = t(locale);
 
 <style>
   .legal {
-    display: flex;
-    align-items: center;
-    min-height: 72svh;
     padding-top: calc(var(--header-h) + var(--s-8));
     padding-bottom: var(--s-9);
   }
-  .legal__inner { max-width: 62ch; }
+  /* Ancho de lectura: un documento legal se lee en linea corta, no a todo
+     el contenedor. El encabezado va centrado como en el resto del sitio;
+     el cuerpo se queda a la izquierda, que es como se lee un contrato. */
+  .legal__inner { max-width: 68ch; text-align: center; }
   .legal__title {
     margin-top: var(--s-4);
     font-size: var(--fs-h2);
     line-height: var(--lh-h2);
     letter-spacing: var(--tr-h2);
   }
-  .legal__body {
-    margin-top: var(--s-5);
-    color: var(--text-2);
-    font-size: var(--fs-lead);
+
+  .legal__sections {
+    margin-top: var(--s-8);
+    display: grid;
+    gap: var(--s-7);
+    counter-reset: legal;
+    text-align: left;
   }
+  .legal__section {
+    counter-increment: legal;
+    padding-left: var(--s-6);
+    border-left: 1px solid var(--gold-line);
+    position: relative;
+  }
+  /* El numero de clausula vive en el pseudoelemento: el marcado queda como
+     una lista ordenada real, que es lo que un lector de pantalla anuncia. */
+  .legal__section-head {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+  .legal__section-head::before {
+    content: counter(legal) '. ';
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .legal__section-body {
+    margin-top: var(--s-3);
+    color: var(--text-2);
+  }
+
   .legal__actions {
-    margin-top: var(--s-7);
+    margin-top: var(--s-8);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: var(--s-5);
   }
 </style>

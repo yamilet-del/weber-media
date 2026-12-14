@@ -11,9 +11,9 @@ const slug = 'legal/privacy-policy';
 <Base
   locale={locale}
   slug={slug}
-  title={`${dict.legalPage.privacyTitle} — ${dict.meta.siteName}`}
-  description={dict.legalPage.body}
+  title={`${dict.legalPage.privacy.title} — ${dict.meta.siteName}`}
+  description={dict.legalPage.privacy.summary}
   noindex
 >
-  <LegalPage locale={locale} slug={slug} heading={dict.legalPage.privacyTitle} />
+  <LegalPage locale={locale} slug={slug} doc="privacy" />
 </Base>

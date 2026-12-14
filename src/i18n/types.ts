@@ -1,3 +1,11 @@
+/* Un documento legal: titulo, resumen para el meta description y las
+   secciones numeradas tal como las entrego el cliente. */
+export interface LegalDoc {
+  title: string;
+  summary: string;
+  sections: { heading: string; body: string }[];
+}
+
 export interface Dictionary {
   meta: {
     locale: 'en' | 'es';
@@ -71,6 +79,34 @@ export interface Dictionary {
       features: string[];
     }[];
     cta: string;
+    /* El nivel Enterprise no entra en la reja de tres: es el unico con precio
+       publicado y se dirige a otro comprador, asi que vive aparte. */
+    enterprise: {
+      rank: string;
+      name: string;
+      audience: string;
+      kicker: string;
+      features: string[];
+      price: string;
+      priceNote: string;
+      cta: string;
+    };
+  };
+
+  addons: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    items: {
+      rank: string;
+      name: string;
+      price: string;
+      setup: string;
+      features: string[];
+    }[];
+    scalingHead: string;
+    scaling: { name: string; price: string; note: string }[];
+    cta: string;
   };
   contact: {
     eyebrow: string;
@@ -105,7 +141,6 @@ export interface Dictionary {
     contactHead: string;
     privacy: string;
     terms: string;
-    pendingTag: string;
     copyright: string;
     disclaimer: string;
   };
@@ -126,10 +161,9 @@ export interface Dictionary {
   };
 
   legalPage: {
-    privacyTitle: string;
-    termsTitle: string;
-    heading: string;
-    body: string;
+    updated: string;
     back: string;
+    privacy: LegalDoc;
+    terms: LegalDoc;
   };
 }

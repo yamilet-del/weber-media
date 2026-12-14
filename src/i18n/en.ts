@@ -142,9 +142,9 @@ export const en: Dictionary = {
 
   tiers: {
     eyebrow: 'B2B Growth Tiers',
-    title: 'Three ways to run the engine',
+    title: 'Four ways to run the engine',
     intro:
-      'Every tier includes the one before it. Scope is defined per broker, so there is no public pricing.',
+      'Every tier includes the one before it. The first three are scoped per broker; Enterprise and the add-on modules carry a published entry price.',
     badge: 'Most Popular',
     cta: 'Book a Strategy Call',
     note: 'Scope and investment are defined during the strategy call.',
@@ -185,6 +185,67 @@ export const en: Dictionary = {
         ],
       },
     ],
+
+    enterprise: {
+      rank: 'Tier 4',
+      name: 'Enterprise Custom Engine',
+      audience: 'Public Companies & Global Brokers',
+      kicker:
+        'High-volume FTD acquisition, strict regulatory compliance, and full CRM integration across LatAm.',
+      features: [
+        'High-volume localized UGC & video production (60-80 variations/month) in Spanish & Portuguese',
+        '15-20 vetted, compliance-approved financial creators across key LatAm markets',
+        'Dedicated AI Conversion Pod + 3-4 native LatAm retention & FTD specialists',
+        'Full CRM/API integration with custom performance-based scale tiers',
+      ],
+      price: 'Starting at $22,500 / month',
+      priceNote: '+ Custom Onboarding & FTD Performance Tiers',
+      cta: 'Book Enterprise Consultation',
+    },
+  },
+
+  addons: {
+    eyebrow: 'Optional Add-Ons',
+    title: '24/7 LatAm Support & Conversion Desk',
+    intro: 'Support and conversion coverage that bolts onto any tier.',
+    items: [
+      {
+        rank: 'Tier 1',
+        name: 'LatAm AI Support Desk',
+        price: '$1,500 USD / mo',
+        setup: '+ $750 one-time setup',
+        features: [
+          'Official local WhatsApp Business line (+52) & Live Chat integrated into your website and CRM',
+          '24/7 bilingual AI agent custom-trained on your broker or prop firm rules',
+          'Smart routing of complex tickets to your internal team',
+        ],
+      },
+      {
+        rank: 'Tier 2',
+        name: 'Full AI + Dedicated Human Agent',
+        price: '$3,200 USD / mo',
+        setup: '+ $1,200 one-time setup',
+        features: [
+          'Everything in Tier 1',
+          '1 dedicated native Spanish agent (8 hrs/day LatAm shift) resolving every complex ticket the AI escalates',
+          'Hands-on FTD onboarding, account support & active moderation across Discord/Telegram',
+        ],
+      },
+    ],
+    scalingHead: 'On-Demand Scaling',
+    scaling: [
+      {
+        name: 'Additional Human Agent',
+        price: '+$1,850 USD / mo per extra dedicated agent',
+        note: '+$350 one-time onboarding, for 16 hrs or 24/7 coverage',
+      },
+      {
+        name: 'Full Desk Bundle (3+ Agents)',
+        price: '+$1,650 USD / mo per agent',
+        note: 'Full 24/7 coverage with quality supervision',
+      },
+    ],
+    cta: 'Book a Strategy Call',
   },
 
   contact: {
@@ -254,7 +315,6 @@ export const en: Dictionary = {
     contactHead: 'Contact',
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
-    pendingTag: 'pending',
     copyright: '© 2026 Weber Media. All rights reserved.',
     disclaimer:
       'Weber Media provides B2B marketing and acquisition services to financial brands. We do not offer investment advice, brokerage or trading services.',
@@ -282,10 +342,55 @@ export const en: Dictionary = {
   },
 
   legalPage: {
-    privacyTitle: 'Privacy Policy',
-    termsTitle: 'Terms of Service',
-    heading: 'Document in preparation',
-    body: 'This document has not been provided yet and is pending publication. For any question about how we handle your information, write to contact@webermedia.io.',
+    updated: 'Last updated: December 2026',
     back: 'Back to home',
+
+    privacy: {
+      title: 'Privacy Policy',
+      summary:
+        'How Weber Media collects, uses and protects the corporate contact details submitted through webermedia.io.',
+      sections: [
+        {
+          heading: 'Information We Collect',
+          body: 'Weber Media ("we," "our," or "us") operates webermedia.io and provides B2B digital marketing, creator management, and trader acquisition services to financial brokers and prop trading firms. When you submit a strategy call request or contact us, we collect your name, company name, corporate email address, phone/WhatsApp number, and target acquisition goals.',
+        },
+        {
+          heading: 'How We Use Your Information',
+          body: 'We use the information strictly to respond to your inquiry, prepare tailored marketing proposals, schedule strategy consultations, and communicate regarding potential B2B partnerships. We do not sell, rent, or trade your corporate contact details to third parties.',
+        },
+        {
+          heading: 'Data Security & Third-Party Tools',
+          body: 'We use industry-standard encrypted communication and email infrastructure (including Microsoft 365 and Resend) to process inquiries securely.',
+        },
+        {
+          heading: 'Your Rights & Contact',
+          body: 'You may request access to, correction of, or deletion of your business contact records at any time by emailing contact@webermedia.io.',
+        },
+      ],
+    },
+
+    terms: {
+      title: 'Terms of Service',
+      summary:
+        'The terms that govern Weber Media B2B marketing, community and trader acquisition services.',
+      sections: [
+        {
+          heading: 'Scope of Services',
+          body: 'Weber Media provides B2B marketing, influencer network management, community operations, and conversion funnel services exclusively to corporate entities (Forex brokers, Prop Trading firms, and Fintech companies).',
+        },
+        {
+          heading: 'No Financial or Brokerage Services',
+          body: 'Weber Media is strictly a marketing and growth agency. We do not operate as a regulated broker, financial institution, prop trading firm, or investment advisor, and we do not accept retail client deposits or provide investment advice.',
+        },
+        {
+          heading: 'Intellectual Property & Proposals',
+          body: 'All methodologies, funnel architectures, branding, and content on webermedia.io are the property of Weber Media. Any pricing, deliverables, and timelines discussed during strategy calls are subject to a formal written Master Services Agreement (MSA).',
+        },
+        {
+          heading: 'Contact',
+          body: 'For legal or service inquiries, contact contact@webermedia.io.',
+        },
+      ],
+    },
   },
 };

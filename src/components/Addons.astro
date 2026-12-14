@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="section addons" id="addons">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{dict.addons.eyebrow}</p>
+      <h2>{dict.addons.title}</h2>
+      <p class="section-head__intro">{dict.addons.intro}</p>
+    </div>
+
+    <div class="addons__grid">
+      {dict.addons.items.map((item, i) => (
+        <article class="addon" data-reveal style={`--reveal-i: ${i}`}>
+          <p class="tier__rank">{item.rank}</p>
+          <h3 class="addon__name">{item.name}</h3>
+
+          <p class="addon__price">{item.price}</p>
+          <p class="addon__setup">{item.setup}</p>
+
+          <hr class="tier__rule" />
+
+          <ul class="tier__features">
+            {item.features.map((feature) => (
+              <li class="tier__feature">
+                <Icon name="check" size={18} />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            class="btn btn--secondary btn--block addon__cta"
+            href="#contact"
+            data-cta={`addon-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+          >
+            {dict.addons.cta}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="addons__scaling" data-reveal>
+      <p class="addons__scaling-head">{dict.addons.scalingHead}</p>
+      <dl class="addons__scaling-grid">
+        {dict.addons.scaling.map((row) => (
+          <div class="addons__scaling-row">
+            <dt class="addons__scaling-name">{row.name}</dt>
+            <dd class="addons__scaling-price">{row.price}</dd>
+            <dd class="addons__scaling-note">{row.note}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

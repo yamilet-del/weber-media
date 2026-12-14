@@ -11,9 +11,9 @@ const slug = 'legal/terms-of-service';
 <Base
   locale={locale}
   slug={slug}
-  title={`${dict.legalPage.termsTitle} — ${dict.meta.siteName}`}
-  description={dict.legalPage.body}
+  title={`${dict.legalPage.terms.title} — ${dict.meta.siteName}`}
+  description={dict.legalPage.terms.summary}
   noindex
 >
-  <LegalPage locale={locale} slug={slug} heading={dict.legalPage.termsTitle} />
+  <LegalPage locale={locale} slug={slug} doc="terms" />
 </Base>
