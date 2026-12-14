@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import vercel from '@astrojs/vercel/serverless';
 
 /**
  * Weber Media — landing bilingue (EN por defecto, ES en /es/).
@@ -8,6 +9,9 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://webermedia.io',
   output: 'static',
+  /* Solo el endpoint del formulario corre en el servidor; las paginas
+     se siguen generando estaticas en el build. */
+  adapter: vercel(),
   trailingSlash: 'always',
   i18n: {
     locales: ['en', 'es'],

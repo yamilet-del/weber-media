@@ -1,10 +1,10 @@
+import type { APIRoute } from 'astro';
+
 /**
  * Recepcion de leads del formulario de Weber Media.
  *
- * Handler estandar (Request -> Response). Funciona tal cual en:
- *   - Netlify Functions v2   -> netlify/functions/send-lead.mjs
- *   - Vercel Functions       -> api/send-lead.mjs
- *   - Cloudflare Workers     -> como export default { fetch }
+ * Se sirve como funcion de Vercel a traves del adaptador de Astro, no como
+ * pagina estatica: de ahi el prerender desactivado.
  *
  * Variables de entorno (en el panel del hosting, NUNCA en el frontend):
  *   RESEND_API_KEY   clave del proveedor de correo
@@ -16,17 +16,24 @@
  * acabaran en spam.
  */
 
-const FIELDS = ['fullName', 'company', 'email', 'phone', 'ftdGoal'];
+export const prerender = false;
+
+const FIELDS = ['fullName', 'company', 'email', 'phone', 'ftdGoal'] as const;
 const MAX_LEN = 300;
 
-const esc = (value) =>
+const env = (name: string): string => {
+  if (typeof process === 'undefined' || !process.env) return '';
+  return (process.env[name] ?? '').trim();
+};
+
+const esc = (value: unknown): string =>
   String(value ?? '')
     .slice(0, MAX_LEN)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-const json = (status, body, origin) =>
+const json = (status: number, body: unknown, origin: string): Response =>
   new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -37,14 +44,14 @@ const json = (status, body, origin) =>
     },
   });
 
-export default async function handler(request, context) {
-  const env = (typeof process !== 'undefined' && process.env) || context?.env || {};
-  const origin = env.ALLOWED_ORIGIN || 'https://webermedia.io';
+const allowedOrigin = (): string => env('ALLOWED_ORIGIN') || 'https://webermedia.io';
 
-  if (request.method === 'OPTIONS') return json(204, {}, origin);
-  if (request.method !== 'POST') return json(405, { error: 'method_not_allowed' }, origin);
+export const OPTIONS: APIRoute = () => json(204, {}, allowedOrigin());
 
-  let data;
+export const POST: APIRoute = async ({ request }) => {
+  const origin = allowedOrigin();
+
+  let data: Record<string, unknown>;
   try {
     data = await request.json();
   } catch {
@@ -61,16 +68,16 @@ export default async function handler(request, context) {
     return json(422, { error: 'invalid_email' }, origin);
   }
 
-  const apiKey = env.RESEND_API_KEY;
-  const to = env.LEAD_TO_EMAIL || 'contact@webermedia.io';
-  const from = env.LEAD_FROM_EMAIL;
+  const apiKey = env('RESEND_API_KEY');
+  const to = env('LEAD_TO_EMAIL') || 'contact@webermedia.io';
+  const from = env('LEAD_FROM_EMAIL');
 
   if (!apiKey || !from) {
     // No se finge un envio correcto: el formulario mostrara el error.
     return json(503, { error: 'mailer_not_configured' }, origin);
   }
 
-  const rows = [
+  const rows: Array<[string, unknown]> = [
     ['Name', data.fullName],
     ['Company / Broker', data.company],
     ['Corporate email', data.email],
@@ -109,7 +116,4 @@ ${rows.map(([k, v]) => `<tr><td><strong>${esc(k)}</strong></td><td>${esc(v)}</td
   }
 
   return json(200, { ok: true }, origin);
-}
-
-/* Cloudflare Workers */
-export const onRequest = (context) => handler(context.request, context);
+};
