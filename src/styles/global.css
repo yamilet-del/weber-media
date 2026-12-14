@@ -456,18 +456,14 @@
     .hero__visual { display: block; }
   }
 
-  /* ---- Centrado en movil --------------------------------------------------
-     En una sola columna el texto alineado a la izquierda deja el borde
-     derecho muy irregular y los titulos se ven descolgados. Hasta 767px
-     los encabezados van centrados; de ahi en adelante vuelve la alineacion
-     a la izquierda, que es la que sostiene la reticula de dos columnas. */
-  @media (max-width: 767.98px) {
-    .hero__inner { text-align: center; }
-    .hero__sub { margin-inline: auto; }
-    .hero__actions { justify-content: center; }
+  /* ---- Encabezados centrados ----------------------------------------------
+     Hero y encabezados de seccion van centrados en todos los anchos. El
+     cuerpo de las tarjetas no se toca: ahi el centrado estorba la lectura. */
+  .hero__inner { text-align: center; }
+  .hero__sub { margin-inline: auto; }
+  .hero__actions { justify-content: center; }
 
-    .section-head { text-align: center; margin-inline: auto; }
-  }
+  .section-head { text-align: center; margin-inline: auto; }
 
   /* ---- Franja de alcance ------------------------------------------------- */
   .scope {
@@ -771,6 +767,9 @@
     margin-top: var(--s-7);
     display: grid;
     gap: var(--s-4);
+    /* Acompana al encabezado centrado de la columna izquierda: si estos
+       datos quedaran a la izquierda, la columna se leeria partida. */
+    text-align: center;
   }
   .contact__direct-item {
     display: grid;
@@ -789,7 +788,7 @@
     font-size: var(--fs-lead);
     color: var(--white);
     border-bottom: 1px solid transparent;
-    justify-self: start;
+    justify-self: center;
     transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
   }
   a.contact__direct-value:hover { color: var(--gold); border-bottom-color: var(--gold); }

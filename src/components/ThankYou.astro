@@ -71,7 +71,11 @@ const ty = dict.thankYou;
     padding-top: calc(var(--header-h) + var(--s-8));
     padding-bottom: var(--s-9);
   }
-  .thanks__inner { max-width: 66ch; }
+  /* El bloque de cabecera va centrado, igual que en la portada. La tarjeta
+     de "que sigue" conserva su texto a la izquierda: son pasos numerados. */
+  .thanks__inner { max-width: 66ch; margin-inline: auto; text-align: center; }
+  .thanks__next { text-align: left; }
+  .thanks__actions { justify-content: center; }
 
   .thanks__mark {
     display: inline-flex;
