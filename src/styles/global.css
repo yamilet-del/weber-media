@@ -628,12 +628,20 @@
     font-variant-numeric: tabular-nums;
   }
   .step__title { margin-top: var(--s-2); font-size: var(--fs-h3); line-height: var(--lh-h3); }
-  .step__text { margin-top: var(--s-3); color: var(--text-2); max-width: 56ch; }
+  .step__text {
+    margin-top: var(--s-3);
+    color: var(--text-2);
+    max-width: 56ch;
+    font-size: 0.9375rem;
+  }
 
-  @media (min-width: 1024px) {
+  /* Las cinco etapas solo se ponen en fila cuando cada columna tiene ancho
+     para leerse. Por debajo siguen en vertical, que es mas legible que
+     cinco columnas estrechas. */
+  @media (min-width: 1200px) {
     .method__steps {
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: var(--s-5);
+      gap: clamp(20px, 2.4vw, 36px);
       padding-top: var(--s-6);
     }
     .step { padding-left: 0; padding-top: var(--s-7); padding-bottom: 0; }
