@@ -33,16 +33,18 @@ const esc = (value: unknown): string =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-const json = (status: number, body: unknown, origin: string): Response =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': origin,
-      'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    },
-  });
+const json = (status: number, body: unknown, origin: string): Response => {
+  /* Un 204 no admite cuerpo: devolverlo con uno revienta en el runtime. */
+  const empty = status === 204;
+  const headers: Record<string, string> = {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  };
+  if (!empty) headers['Content-Type'] = 'application/json';
+
+  return new Response(empty ? null : JSON.stringify(body), { status, headers });
+};
 
 const allowedOrigin = (): string => env('ALLOWED_ORIGIN') || 'https://webermedia.io';
 
