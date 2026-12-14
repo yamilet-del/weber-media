@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="144" viewBox="0 0 720 144" role="img" aria-labelledby="title">
+  <title id="title">Weber Media — blanco</title>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M22 38 L45 104 L70 64 L91 104 L122 28" stroke-width="14"/>
+    <path d="M99 29 H122 V52" stroke-width="12"/>
+  </g>
+  <g fill="#FFFFFF" font-family="Inter, Arial, sans-serif">
+    <text x="164" y="79" font-size="56" font-weight="700" letter-spacing="-1.5">WEBER</text>
+    <text x="166" y="107" font-size="20" font-weight="600" letter-spacing="8">MEDIA</text>
+  </g>
+</svg>

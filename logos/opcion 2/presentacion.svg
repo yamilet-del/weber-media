@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title">
+  <title id="title">Presentación de logo Weber Media opción 2</title>
+  <rect width="1600" height="1000" fill="#0A0F1C"/>
+  <rect x="64" y="64" width="1472" height="872" rx="28" fill="#111827" stroke="#D4AF37" stroke-opacity=".24"/>
+  <text x="120" y="152" fill="#D4AF37" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="5">OPCIÓN 02 · IMPULSO</text>
+  <text x="120" y="210" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="30">Crecimiento medible · dirección · velocidad</text>
+  <g transform="translate(180 315) scale(1.7)">
+    <path d="M22 38 L45 104 L70 64 L91 104 L122 28" fill="none" stroke="#D4AF37" stroke-width="14"/>
+    <path d="M99 29 H122 V52" fill="none" stroke="#F59E0B" stroke-width="12"/>
+    <text x="164" y="79" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">WEBER</text>
+    <text x="166" y="107" fill="#D4AF37" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="600" letter-spacing="8">MEDIA</text>
+  </g>
+  <line x1="120" y1="650" x2="1480" y2="650" stroke="#FFFFFF" stroke-opacity=".1"/>
+  <g transform="translate(140 710)">
+    <rect width="160" height="160" rx="24" fill="#0A0F1C"/>
+    <g transform="translate(8 8)"><path d="M16 38 L41 106 L68 64 L91 106 L126 24" fill="none" stroke="#D4AF37" stroke-width="14"/><path d="M102 25 H126 V50" fill="none" stroke="#F59E0B" stroke-width="12"/></g>
+  </g>
+  <g font-family="Inter,Arial,sans-serif">
+    <text x="350" y="755" fill="#FFFFFF" font-size="24" font-weight="700">Aplicación</text>
+    <text x="350" y="795" fill="#FFFFFF" fill-opacity=".68" font-size="21">Digital B2B · encabezados · presentaciones · favicon</text>
+    <circle cx="365" cy="850" r="20" fill="#0A0F1C" stroke="#FFFFFF" stroke-opacity=".15"/><circle cx="430" cy="850" r="20" fill="#111827"/><circle cx="495" cy="850" r="20" fill="#D4AF37"/><circle cx="560" cy="850" r="20" fill="#F59E0B"/><circle cx="625" cy="850" r="20" fill="#FFFFFF"/>
+  </g>
+</svg>

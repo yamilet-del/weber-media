@@ -456,6 +456,19 @@
     .hero__visual { display: block; }
   }
 
+  /* ---- Centrado en movil --------------------------------------------------
+     En una sola columna el texto alineado a la izquierda deja el borde
+     derecho muy irregular y los titulos se ven descolgados. Hasta 767px
+     los encabezados van centrados; de ahi en adelante vuelve la alineacion
+     a la izquierda, que es la que sostiene la reticula de dos columnas. */
+  @media (max-width: 767.98px) {
+    .hero__inner { text-align: center; }
+    .hero__sub { margin-inline: auto; }
+    .hero__actions { justify-content: center; }
+
+    .section-head { text-align: center; margin-inline: auto; }
+  }
+
   /* ---- Franja de alcance ------------------------------------------------- */
   .scope {
     border-block: 1px solid var(--line);
