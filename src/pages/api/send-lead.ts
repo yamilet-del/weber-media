@@ -72,9 +72,18 @@ export const POST: APIRoute = async ({ request }) => {
 
   const apiKey = env('RESEND_API_KEY');
   const to = env('LEAD_TO_EMAIL') || 'contact@webermedia.io';
-  const from = env('LEAD_FROM_EMAIL');
+  const rawFrom = env('LEAD_FROM_EMAIL');
 
-  if (!apiKey || !from) {
+  /*
+   * Resend acepta tanto una direccion suelta como "Nombre <direccion>".
+   * Si la variable trae solo la direccion se le antepone el nombre, para
+   * que la bandeja muestre de quien viene y no una direccion a secas.
+   */
+  const from = rawFrom && !rawFrom.includes('<')
+    ? `Weber Media Website <${rawFrom}>`
+    : rawFrom;
+
+  if (!apiKey || !rawFrom) {
     // No se finge un envio correcto: el formulario mostrara el error.
     return json(503, { error: 'mailer_not_configured' }, origin);
   }
@@ -87,6 +96,7 @@ export const POST: APIRoute = async ({ request }) => {
     ['Monthly FTD goal', data.ftdGoal],
     ['Language', data.locale],
     ['Page', data.pageUrl],
+    ['Received', new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC'],
   ];
 
   const html = `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px">
