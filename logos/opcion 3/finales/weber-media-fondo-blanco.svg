@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="144" viewBox="0 0 760 144" role="img" aria-labelledby="title desc">
+  <title id="title">Weber Media — sello para fondo blanco</title>
+  <desc id="desc">Logo transparente de Weber Media para fondo blanco, con monograma WM y palabra Weber en azul oscuro y acentos dorados.</desc>
+  <g id="isotipo">
+    <rect x="18" y="18" width="108" height="108" rx="12" fill="none" stroke="#D4AF37" stroke-width="4"/>
+    <path id="w" d="M35 44 L49 98 L72 61 L94 98 L109 44" fill="none" stroke="#111827" stroke-width="9" stroke-linejoin="miter"/>
+    <path id="m-crown" d="M49 47 L72 72 L95 47" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="square"/>
+  </g>
+  <g id="wordmark" font-family="Inter, Arial, sans-serif">
+    <text x="164" y="84" fill="#111827" font-size="60" font-weight="620" letter-spacing="-2">Weber</text>
+    <line x1="365" y1="42" x2="365" y2="101" stroke="#D4AF37" stroke-width="2"/>
+    <text x="395" y="82" fill="#D4AF37" font-size="32" font-weight="500" letter-spacing="4">MEDIA</text>
+  </g>
+</svg>

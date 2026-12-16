@@ -52,3 +52,9 @@ desktop.ini
 
 .vercel
 .env*
+
+# --- Logos ------------------------------------------------------------------
+# Los entregables sueltos si se versionan; los comprimidos no. Git no sabe
+# diferenciar un ZIP, asi que cada cambio guardaria el archivo entero otra vez
+# y tendriamos los mismos logos duplicados sin saber cual manda.
+logos/**/*.zip
